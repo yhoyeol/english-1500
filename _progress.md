@@ -1,15 +1,15 @@
 # 1500 Core Sentences Progress
 
 시작일: 2026-04-25
-진행: 500 / 1500
+진행: 505 / 1500
 
 ## 카테고리별 진도 (현재 / 목표)
 - 기본 일상: 150 / 450
 - 상황별 회화: 175 / 525
-- 관계·소통: 100 / 300
-- 비즈니스 기본: 75 / 225
+- 관계·소통: 103 / 300
+- 비즈니스 기본: 77 / 225
 
-## 관용구·구동사 포함 문장: 259 / 1500 (목표 40%)
+## 관용구·구동사 포함 문장: 261 / 1500 (목표 40%)
 
 ## 학습 완료 문장 (중복방지용)
 
@@ -686,3 +686,9 @@
 - Excuse me, which aisle has the cooking oil?
 - Could you throw in a free sample with my order?
 - I like to organize my pantry every month.
+### 2026-12-04 (Day 101)
+- Let's finish the year on a high note.
+- I'm taking my remaining vacation days next week.
+- Thank you for all your support this year.
+- I couldn't have done it without you.
+- Here's to another great year together!

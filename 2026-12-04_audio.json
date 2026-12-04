@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-04",
+  "day": 101,
+  "rate": "-5%",
+  "repeats": 5,
+  "voiceEN": "en-US-AriaNeural",
+  "voiceKO": "ko-KR-InJoonNeural",
+  "sentences": [
+    {"en": "Let's finish the year on a high note.", "ko": "올해를 좋은 분위기로 잘 마무리합시다."},
+    {"en": "I'm taking my remaining vacation days next week.", "ko": "다음 주에 남은 연차를 쓸 거예요."},
+    {"en": "Thank you for all your support this year.", "ko": "올 한 해 많이 도와주셔서 감사합니다."},
+    {"en": "I couldn't have done it without you.", "ko": "당신이 없었다면 해내지 못했을 거예요."},
+    {"en": "Here's to another great year together!", "ko": "내년에도 함께할 멋진 한 해를 위하여!"}
+  ]
+}

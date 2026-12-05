@@ -1,0 +1,458 @@
+{
+  "date": "2026-12-06",
+  "day": "weekly-review",
+  "rate": "-5%",
+  "repeats": 5,
+  "voiceEN": "en-US-AriaNeural",
+  "voiceKO": "ko-KR-InJoonNeural",
+  "sentences": [
+    {
+      "tag": "Grace · 연결 대사",
+      "en": "Hana, you look exhausted. How are you holding up?",
+      "ko": "하나야, 많이 지쳐 보인다. 요즘 좀 어때?",
+      "core": false,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana · ⭐ 상황별 + 관용구",
+      "en": "I'm just hanging in there.",
+      "ko": "그럭저럭 지내고 있어.",
+      "core": true,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Grace · ⭐ 관계",
+      "en": "I'm always here if you need to talk.",
+      "ko": "얘기하고 싶으면 언제든 내가 있어요.",
+      "core": true,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana · 연결 대사",
+      "en": "Thanks, Grace. I'll be fine once the report is done.",
+      "ko": "고마워, 그레이스. 보고서만 끝나면 괜찮아질 거야.",
+      "core": false,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Grace · ⭐ 비즈니스 + 구동사",
+      "en": "Let's wrap up the year-end report by Friday.",
+      "ko": "금요일까지 연말 보고서를 마무리합시다.",
+      "core": true,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana · 연결 대사",
+      "en": "Okay. What do you need from me?",
+      "ko": "좋아. 나는 뭘 하면 돼?",
+      "core": false,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Grace · ⭐ 비즈니스",
+      "en": "Could you send me the final numbers today?",
+      "ko": "오늘 최종 수치 좀 보내주시겠어요?",
+      "core": true,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana · 연결 대사",
+      "en": "Sure, I'll send them before the party.",
+      "ko": "그럼. 송년회 전에 보낼게.",
+      "core": false,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Grace · ⭐ 비즈니스 + 관용구",
+      "en": "Could you give me a heads-up before the deadline?",
+      "ko": "마감 전에 미리 한 번 알려주실 수 있나요?",
+      "core": true,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana · ⭐ 비즈니스",
+      "en": "I'll send you the revised file by noon.",
+      "ko": "수정된 파일은 정오까지 보내드릴게요.",
+      "core": true,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Grace · ⭐ 비즈니스 + 관용구",
+      "en": "Let's tie up loose ends before the year ends.",
+      "ko": "연말 전에 남은 일들을 깔끔하게 마무리합시다.",
+      "core": true,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana · ⭐ 비즈니스 기본",
+      "en": "I'm taking my remaining vacation days next week.",
+      "ko": "다음 주에 남은 연차를 쓸 거예요.",
+      "core": true,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Grace · ⭐ 기본 일상",
+      "en": "Sounds good to me.",
+      "ko": "나는 좋아, 그렇게 하자.",
+      "core": true,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana · ⭐ 비즈니스 기본",
+      "en": "I'll be out of the office until January second.",
+      "ko": "저는 1월 2일까지 사무실에 없을 예정입니다.",
+      "core": true,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Grace · ⭐ 비즈니스",
+      "en": "Who's in charge of the year-end party this time?",
+      "ko": "이번 송년회는 누가 맡아요?",
+      "core": true,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana · 연결 대사",
+      "en": "Leo is. And he's still at the client's office.",
+      "ko": "레오 씨. 근데 아직 고객사에 있어.",
+      "core": false,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Leo · ⭐ 기본 일상",
+      "en": "I'm running a bit late.",
+      "ko": "나 조금 늦을 것 같아.",
+      "core": true,
+      "speaker": "Leo"
+    },
+    {
+      "tag": "Grace · 연결 대사",
+      "en": "That's okay. How did the presentation go?",
+      "ko": "괜찮아요. 발표는 어떻게 됐어요?",
+      "core": false,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Leo · 연결 대사",
+      "en": "I think it went well! I'll tell you everything when I get there. Twenty minutes, tops!",
+      "ko": "잘된 것 같아요! 도착해서 다 말씀드릴게요. 길어야 20분이요!",
+      "core": false,
+      "speaker": "Leo"
+    },
+    {
+      "tag": "Hana · ⭐ 비즈니스",
+      "en": "Please find the revised file attached to this email.",
+      "ko": "수정된 파일을 이 메일에 첨부했으니 확인 부탁드립니다.",
+      "core": true,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Grace · 연결 대사",
+      "en": "Both already? That was fast.",
+      "ko": "벌써 둘 다? 진짜 빠르다.",
+      "core": false,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana · 연결 대사",
+      "en": "I wanted to enjoy the party with a clear head.",
+      "ko": "송년회는 홀가분하게 즐기고 싶었거든.",
+      "core": false,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Leo · ⭐ 비즈니스 + 구동사",
+      "en": "Sorry for the late reply, I was tied up.",
+      "ko": "답장이 늦어서 죄송해요, 일이 좀 바빴어요.",
+      "core": true,
+      "speaker": "Leo"
+    },
+    {
+      "tag": "Hana · 연결 대사",
+      "en": "No worries. You were with the client all afternoon.",
+      "ko": "괜찮아요. 오후 내내 고객사에 있었잖아요.",
+      "core": false,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Grace · ⭐ 관계 + 관용구",
+      "en": "You really knocked it out of the park today.",
+      "ko": "오늘 정말 기대 이상으로 잘해냈어요.",
+      "core": true,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana · ⭐ 관계",
+      "en": "You handled that tough client really well.",
+      "ko": "그 까다로운 고객을 정말 잘 응대했어요.",
+      "core": true,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Leo · 연결 대사",
+      "en": "Really? I was so nervous the whole time.",
+      "ko": "정말요? 저 내내 엄청 떨었는데요.",
+      "core": false,
+      "speaker": "Leo"
+    },
+    {
+      "tag": "Grace · ⭐ 관계",
+      "en": "I couldn't be prouder of you.",
+      "ko": "당신이 정말 너무 자랑스러워요.",
+      "core": true,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Leo · 연결 대사",
+      "en": "Thank you. That means a lot.",
+      "ko": "감사합니다. 그 말씀이 정말 큰 힘이 돼요.",
+      "core": false,
+      "speaker": "Leo"
+    },
+    {
+      "tag": "Hana · 연결 대사",
+      "en": "So, party planner... where's the cake?",
+      "ko": "그래서, 송년회 담당자님… 케이크는요?",
+      "core": false,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Leo · ⭐ 상황별 + 관용구",
+      "en": "It slipped my mind.",
+      "ko": "깜빡했어.",
+      "core": true,
+      "speaker": "Leo"
+    },
+    {
+      "tag": "Hana · 연결 대사",
+      "en": "Of course it did.",
+      "ko": "그럴 줄 알았어요.",
+      "core": false,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Leo · 연결 대사",
+      "en": "I'm so sorry. This is a disaster.",
+      "ko": "정말 죄송해요. 완전 망했어요.",
+      "core": false,
+      "speaker": "Leo"
+    },
+    {
+      "tag": "Grace · ⭐ 관계 + 구동사",
+      "en": "Someday we'll look back on this and laugh.",
+      "ko": "언젠가 이 일을 돌아보며 웃게 될 거야.",
+      "core": true,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana · ⭐ 관계",
+      "en": "Do you remember our first trip together?",
+      "ko": "우리 처음 같이 갔던 여행 기억나?",
+      "core": true,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Grace · 연결 대사",
+      "en": "The business trip to Busan? How could I forget? We missed our train, and the laptop died!",
+      "ko": "부산 출장? 그걸 어떻게 잊어. 기차는 놓치고 노트북까지 꺼졌잖아!",
+      "core": false,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana · ⭐ 관계 + 관용구",
+      "en": "Those were the good old days.",
+      "ko": "그때가 참 좋았지.",
+      "core": true,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Leo · 연결 대사",
+      "en": "That sounds awful!",
+      "ko": "완전 최악인데요!",
+      "core": false,
+      "speaker": "Leo"
+    },
+    {
+      "tag": "Grace · 연결 대사",
+      "en": "It was! But now it's our favorite story. The missing cake will be a funny story someday, too.",
+      "ko": "최악이었죠! 그런데 지금은 우리가 제일 좋아하는 이야기예요. 오늘 케이크 사건도 언젠가 웃긴 추억이 될 거예요.",
+      "core": false,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana · ⭐ 비즈니스",
+      "en": "I'll brief you on my tasks before my vacation.",
+      "ko": "휴가 가기 전에 제 업무를 간단히 설명해 드릴게요.",
+      "core": true,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Leo · 연결 대사",
+      "en": "Great. Tomorrow morning?",
+      "ko": "좋아요. 내일 오전 어떠세요?",
+      "core": false,
+      "speaker": "Leo"
+    },
+    {
+      "tag": "Hana · ⭐ 비즈니스",
+      "en": "Here's a list of ongoing projects for you.",
+      "ko": "진행 중인 프로젝트 목록 여기 있어요.",
+      "core": true,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Leo · 연결 대사",
+      "en": "Wow, that's a long list!",
+      "ko": "와, 목록이 꽤 길네요!",
+      "core": false,
+      "speaker": "Leo"
+    },
+    {
+      "tag": "Grace · 연결 대사",
+      "en": "Leo, can you also join the client workshop on the 28th?",
+      "ko": "레오 씨, 28일 고객사 워크숍에도 같이 갈 수 있어요?",
+      "core": false,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Leo · ⭐ 상황별 + 구동사",
+      "en": "Let me get back to you on that.",
+      "ko": "그건 좀 이따 답 줄게.",
+      "core": true,
+      "speaker": "Leo"
+    },
+    {
+      "tag": "Grace · 연결 대사",
+      "en": "Fair enough. Just let me know by tomorrow.",
+      "ko": "그래요. 내일까지만 알려 줘요.",
+      "core": false,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Leo · ⭐ 관계",
+      "en": "I couldn't have done it without your help.",
+      "ko": "당신 도움 없이는 해내지 못했을 거예요.",
+      "core": true,
+      "speaker": "Leo"
+    },
+    {
+      "tag": "Hana · 연결 대사",
+      "en": "Aw, you did all the hard work.",
+      "ko": "에이, 힘든 건 레오 씨가 다 했죠.",
+      "core": false,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Grace · ⭐ 관계 + 관용구",
+      "en": "Thanks for going the extra mile this year.",
+      "ko": "올해 늘 기대 이상으로 애써줘서 고마워요.",
+      "core": true,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana · 연결 대사",
+      "en": "Just doing my job.",
+      "ko": "내 할 일 한 것뿐이야.",
+      "core": false,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Grace · 연결 대사",
+      "en": "Well, the company noticed. Starting in January, you're our new senior manager!",
+      "ko": "회사도 다 알아봤어. 1월부터 네가 우리 팀 새 시니어 매니저야!",
+      "core": false,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Leo · ⭐ 관계 + 구동사",
+      "en": "Congrats! All your hard work finally paid off.",
+      "ko": "축하해요! 그동안 열심히 한 게 드디어 결실을 맺었네요.",
+      "core": true,
+      "speaker": "Leo"
+    },
+    {
+      "tag": "Grace · ⭐ 관계",
+      "en": "You deserve every bit of this success.",
+      "ko": "이 성공은 전부 당신이 받을 자격이 있어요.",
+      "core": true,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana · ⭐ 관계·소통",
+      "en": "Thank you for all your support this year.",
+      "ko": "올 한 해 많이 도와주셔서 감사합니다.",
+      "core": true,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Grace · 연결 대사",
+      "en": "Oh, Hana. We've been through so much together.",
+      "ko": "아이고, 하나야. 우리 같이 별일 다 겪었잖아.",
+      "core": false,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana · ⭐ 관계·소통",
+      "en": "I'm so grateful to have you in my life.",
+      "ko": "당신이 제 곁에 있어서 정말 감사해요.",
+      "core": true,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Leo · ⭐ 관계·소통",
+      "en": "Thank you for everything you've done for me this year.",
+      "ko": "올 한 해 저를 위해 해주신 모든 것에 감사드려요.",
+      "core": true,
+      "speaker": "Leo"
+    },
+    {
+      "tag": "Grace · ⭐ 관계·소통",
+      "en": "I couldn't have done it without you.",
+      "ko": "당신이 없었다면 해내지 못했을 거예요.",
+      "core": true,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Leo · 연결 대사",
+      "en": "Even me? The guy who forgot the cake?",
+      "ko": "저도요? 케이크 까먹은 사람인데요?",
+      "core": false,
+      "speaker": "Leo"
+    },
+    {
+      "tag": "Grace · ⭐ 비즈니스 + 관용구",
+      "en": "Let's finish the year on a high note.",
+      "ko": "올해를 좋은 분위기로 잘 마무리합시다.",
+      "core": true,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana · ⭐ 관계 + 관용구",
+      "en": "Let's ring in the new year together.",
+      "ko": "우리 새해를 함께 맞이해요.",
+      "core": true,
+      "speaker": "Hana"
+    },
+    {
+      "tag": "Leo · 연결 대사",
+      "en": "I'm in! And I'll bring the cake this time. I promise.",
+      "ko": "저 갈래요! 이번엔 케이크 꼭 챙겨 갈게요. 약속해요.",
+      "core": false,
+      "speaker": "Leo"
+    },
+    {
+      "tag": "Grace · ⭐ 관계 + 관용구",
+      "en": "Here's to another great year together!",
+      "ko": "내년에도 함께할 멋진 한 해를 위하여!",
+      "core": true,
+      "speaker": "Grace"
+    },
+    {
+      "tag": "Hana & Leo · 연결 대사",
+      "en": "Cheers!",
+      "ko": "건배!",
+      "core": false,
+      "speaker": "Hana & Leo"
+    }
+  ]
+}

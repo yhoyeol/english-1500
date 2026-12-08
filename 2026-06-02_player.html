@@ -41,12 +41,22 @@
   .progress > .bar { height:100%; width:0%; background:var(--accent); transition:width 0.2s ease; }
   footer { margin-top:24px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; text-align:center; }
   .hint { background:rgba(110,168,254,0.08); border:1px solid rgba(110,168,254,0.25); padding:10px 12px; border-radius:8px; font-size:13px; color:var(--muted); margin-bottom:14px; }
+  /* prev-nav:start */
+  .prev-nav { margin-top:12px; }
+  .prev-nav-btn { display:inline-flex; align-items:center; gap:8px; min-height:40px; background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 14px; font-size:14px; font-weight:600; text-decoration:none; }
+  .prev-nav-btn[href]:hover, .prev-nav-btn[href]:focus-visible { border-color:var(--accent); color:var(--accent); }
+  .prev-nav-btn:not([href]) { opacity:0.55; cursor:default; }
+  .prev-nav-date { color:var(--muted); font-weight:400; font-size:13px; }
+  /* prev-nav:end */
 </style>
 </head>
 <body>
 <header>
   <h1>Day 29/300 · 2026-06-02 (화) <span id="modeBadge"></span></h1>
   <div class="sub">관계·소통 + 기본 일상 · 친구에게 감사·신뢰 표현 & 초여름 날씨 잡담 · 5문장</div>
+  <!-- prev-nav:start -->
+  <nav class="prev-nav" id="prevNav" aria-label="회차 이동"><a class="prev-nav-btn" id="prevNavBtn" aria-disabled="true">◀ 이전 회차</a></nav>
+  <!-- prev-nav:end -->
 </header>
 <div class="hint" id="ttsHint" style="display:none;">iOS 음성 폴백 모드: 설정 → 손쉬운 사용 → 음성 콘텐츠 → 음성 → 한국어에서 Yuna/Sora 다운로드 권장.</div>
 <button id="wakeBtn">음성 시스템 활성화 (한 번만 누르세요)</button>
@@ -290,5 +300,43 @@ document.getElementById("koVoice").addEventListener("change", e => { if (e.targe
 render();
 (async () => { const ok = await checkMp3Mode(); if (ok) setupMp3Mode(); else setupTtsMode(); })();
 </script>
+<!-- prev-nav:start -->
+<script>
+// 이전 회차 버튼: index.html의 회차 목록에서 이 페이지보다 앞선 가장 가까운 날짜를 찾아 연결한다.
+(function () {
+  var nav = document.getElementById("prevNav"), btn = document.getElementById("prevNavBtn");
+  if (!nav || !btn) return;
+  var m = location.pathname.match(/(\d{4}-\d{2}-\d{2})_player(?:\.html)?$/);
+  if (!m) { var h1 = document.querySelector("h1"); m = h1 && h1.textContent.match(/(\d{4}-\d{2}-\d{2})/); }
+  var cur = m && m[1];
+  if (!cur || !window.fetch || !window.DOMParser) { nav.remove(); return; }
+  var ctrl = window.AbortController ? new AbortController() : null;
+  if (ctrl) setTimeout(function () { ctrl.abort(); }, 8000);
+  fetch("index.html", ctrl ? { signal: ctrl.signal } : {})
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+    .then(function (html) {
+      var doc = new DOMParser().parseFromString(html, "text/html"), best = null;
+      Array.prototype.forEach.call(doc.querySelectorAll('a[href$="_player.html"]'), function (a) {
+        var href = a.getAttribute("href") || "";
+        var d = (href.match(/(?:^|\/)(\d{4}-\d{2}-\d{2})_player\.html$/) || [])[1];
+        if (!d || d >= cur || (best && d <= best.date)) return;
+        var card = a.closest ? a.closest(".day-card") : null;
+        var num = card && card.querySelector(".day-num"), when = card && card.querySelector(".day-date");
+        best = { date: d, href: href, day: num ? num.textContent.trim() : "", when: when ? when.textContent.trim() : d };
+      });
+      btn.textContent = "";
+      if (!best) { btn.textContent = "◀ 이전 회차 없음 (첫 회차)"; return; }
+      btn.href = best.href;
+      btn.removeAttribute("aria-disabled");
+      btn.appendChild(document.createTextNode("◀ 이전 회차" + (best.day ? " · " + best.day : "")));
+      var sp = document.createElement("span");
+      sp.className = "prev-nav-date";
+      sp.textContent = best.when.replace(/^\d{4}-/, "");
+      btn.appendChild(sp);
+    })
+    .catch(function () { nav.remove(); });
+})();
+</script>
+<!-- prev-nav:end -->
 </body>
 </html>

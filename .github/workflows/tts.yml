@@ -10,6 +10,11 @@ on:
 permissions:
   contents: write
 
+# 한 번에 하나씩 실행 (긴 생성 중 다른 push가 와도 겹치지 않게 대기)
+concurrency:
+  group: tts-audio
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -17,6 +22,7 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - name: Setup Python
@@ -56,5 +62,6 @@ jobs:
             echo "No new audio to commit."
           else
             git commit -m "🔊 Auto-generate TTS audio [skip ci]"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi

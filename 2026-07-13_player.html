@@ -48,6 +48,20 @@
   .prev-nav-btn:not([href]) { opacity:0.55; cursor:default; }
   .prev-nav-date { color:var(--muted); font-weight:400; font-size:13px; }
   /* prev-nav:end */
+  .dlg { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin:22px 0 14px; }
+  .dlg-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .dlg-title { font-weight:700; font-size:16px; }
+  .dlg-key { color:var(--muted); font-size:13px; margin-top:6px; }
+  .dlg-voices { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; color:var(--muted); font-size:12px; margin:10px 0 8px; }
+  .dlg-voice { display:inline-flex; align-items:center; gap:6px; }
+  .dlg-line { display:flex; gap:10px; align-items:flex-start; padding:10px; border-radius:10px; border:1px solid transparent; cursor:pointer; }
+  .dlg-line:hover { background:var(--card2); }
+  .dlg-line.active { background:var(--card2); border-color:var(--accent); }
+  .spk { flex:none; min-width:30px; height:26px; padding:0 9px; border-radius:13px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; white-space:nowrap; }
+  .spk-0 { background:rgba(110,168,254,0.16); color:var(--accent); }
+  .spk-1 { background:rgba(255,184,107,0.16); color:var(--accent2); }
+  .spk-2 { background:rgba(95,208,124,0.16); color:var(--ok); }
+  .dlg-en { color:var(--en); font-size:16px; line-height:1.45; padding-top:2px; }
 </style>
 </head>
 <body>
@@ -65,6 +79,7 @@
   <button id="pause" class="secondary">일시정지</button>
   <button id="stop" class="secondary">정지</button>
   <label>속도 <select id="rate"><option value="0.8">0.8x</option><option value="0.9">0.9x</option><option value="1.0" selected>1.0x</option><option value="1.1">1.1x</option><option value="1.25">1.25x</option></select></label>
+  <label>반복 방식 <select id="repeatMode"><option value="enko">영어+한국어</option><option value="en">영어만</option></select></label>
   <span id="voiceStatus">음성 시스템 확인 중...</span>
   <div class="combo-row" id="comboRow" style="display:none;">
     <label>음성 조합 <select id="comboSel"></select></label>
@@ -78,27 +93,52 @@
   <div class="progress"><div id="globalBar" class="bar"></div></div>
 </div>
 <div id="sentences"></div>
+<section class="dlg" id="dialogue" hidden>
+  <div class="dlg-head"><span class="dlg-title">🎯 미니 챌린지 대화</span><button id="dlgPlay" class="secondary">▶ 대화 듣기</button></div>
+  <div class="dlg-key" id="dlgKey" hidden></div>
+  <div class="dlg-voices" id="dlgVoices"></div>
+  <div id="dlgLines"></div>
+</section>
 <footer>누적 290/1500 (19.3%) · 관용구 59.3% · D-242</footer>
 <script>
 const SENTENCES = [{"tag": "상황별 회화", "en": "I'm thinking about booking a trip for next month.", "ko": "다음 달에 여행을 예약할까 생각 중이에요."}, {"tag": "상황별 + 관용구", "en": "Let's map out our itinerary before we book flights.", "ko": "항공권을 예약하기 전에 일정을 짜보자."}, {"tag": "기본 일상", "en": "It's so hot outside that I sweat just walking to work.", "ko": "밖이 너무 더워서 출근길에 걷기만 해도 땀이 나요."}, {"tag": "기본 일상 + 구동사", "en": "I try to cool off with iced coffee every afternoon.", "ko": "저는 매일 오후 아이스커피로 더위를 식히려고 해요."}, {"tag": "상황별 회화", "en": "Could you recommend a good place to stay near the beach?", "ko": "해변 근처에 묵을 만한 좋은 곳을 추천해 주실 수 있나요?"}];
 const VOICE_COMBOS = [
   {id: "FF", label: "Aria 여 + SoonBok 여"}
 ];
-const FILE_DATE = (location.pathname.match(/(\d{4}-\d{2}-\d{2})_player\.html/) || [])[1] || null;
+const FILE_DATE = (location.pathname.match(/(\d{4}-\d{2}-\d{2})_player(?:\.html)?$/) || [])[1] || null;
 const STORAGE_COMBO = "english1500_combo";
 const STORAGE_EN = "english1500_voice_en", STORAGE_KO = "english1500_voice_ko";
+const STORAGE_REPEAT = "english1500_repeat_mode";
+const MP3_REPEATS = 5;
 let mode = "checking", currentCombo = null, mp3Players = [], currentAudio = null, playing = false, currentCardIdx = -1;
+let repeatMode = "enko", enOnlyMp3 = false, enPlayers = [], DIALOGUE = null, dlgPlayers = [];
+let playToken = 0, audioPaused = false, pauseWaiters = [], clipResolve = null, activeKind = null;
 const synth = window.speechSynthesis;
 let voices = [], voiceEN = null, voiceKO = null, queue = [], qIdx = 0, voicesReady = false, pollTimer = null;
-const wakeBtn = document.getElementById("wakeBtn"), playAllBtn = document.getElementById("playAll");
+const wakeBtn = document.getElementById("wakeBtn"), playAllBtn = document.getElementById("playAll"), pauseBtn = document.getElementById("pause");
 const statusEl = document.getElementById("voiceStatus"), debugEl = document.getElementById("debugInfo");
 const modeBadge = document.getElementById("modeBadge"), ttsHint = document.getElementById("ttsHint");
 const voiceRow = document.getElementById("voiceRow"), comboRow = document.getElementById("comboRow");
+const repeatSel = document.getElementById("repeatMode");
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
 function setStatus(t, lvl) { statusEl.textContent = t; statusEl.classList.remove("ok","warn","err"); if (lvl) statusEl.classList.add(lvl); }
 function setActiveCard(idx) { currentCardIdx = idx; document.querySelectorAll(".card").forEach((el,i) => { el.classList.toggle("active", i===idx); const b = el.querySelector(".play-one"); if (b) b.classList.toggle("playing", i===idx); }); }
+function setActiveLine(j) { document.querySelectorAll(".dlg-line").forEach((el,k) => el.classList.toggle("active", k===j)); }
 function updateProgress(pct) { document.getElementById("globalBar").style.width = pct + "%"; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-function mp3Url(comboId, idx) { const i = String(idx+1).padStart(2,"0"); return "audio/" + FILE_DATE + "/" + i + ".mp3"; }
+function curRate() { return parseFloat(document.getElementById("rate").value) || 1; }
+function pad2(idx) { return String(idx+1).padStart(2,"0"); }
+function mp3Url(comboId, idx) { return "audio/" + FILE_DATE + "/" + pad2(idx) + ".mp3"; }
+function enUrl(idx) { return "audio/" + FILE_DATE + "/en/" + pad2(idx) + ".mp3"; }
+async function headOk(url) {
+  try {
+    const ctrl = new AbortController(); const tid = setTimeout(() => ctrl.abort(), 5000);
+    const r = await fetch(url, {method:"HEAD", cache:"no-store", signal: ctrl.signal});
+    clearTimeout(tid); return r.ok;
+  } catch(e) { return false; }
+}
 async function checkMp3Mode() {
   if (!FILE_DATE) { debugEl.textContent = "진단: 날짜 추출 실패"; return false; }
   setStatus("mp3 파일 확인 중...");
@@ -110,22 +150,91 @@ async function checkMp3Mode() {
     return r.ok;
   } catch(e) { debugEl.textContent = "진단: fetch 실패 (" + e.name + ": " + e.message + ")"; return false; }
 }
+
+// ── 재생 제어: 새 재생을 시작하면 playToken이 바뀌고, 이전 재생 루프는 스스로 멈춘다 ──
+function haltOutputs() {
+  if (clipResolve) { const r = clipResolve; clipResolve = null; r(false); }
+  if (currentAudio) { try { currentAudio.pause(); currentAudio.currentTime = 0; } catch(e) {} }
+  if (synth) { try { synth.cancel(); } catch(e) {} }
+}
+function releasePause() { const w = pauseWaiters; pauseWaiters = []; w.forEach(r => r()); }
+function beginPlayback(kind) {
+  haltOutputs();
+  playToken++; audioPaused = false; releasePause();
+  playing = true; activeKind = kind; pauseBtn.textContent = "일시정지";
+  return playToken;
+}
+function endPlayback(token, full) {
+  if (token !== playToken) return;
+  playing = false; activeKind = null; setActiveCard(-1); setActiveLine(-1);
+  if (full) updateProgress(100);
+}
+function stopAll() {
+  haltOutputs();
+  playToken++; audioPaused = false; releasePause();
+  playing = false; activeKind = null; qIdx = queue.length;
+  setActiveCard(-1); setActiveLine(-1); updateProgress(0); pauseBtn.textContent = "일시정지";
+}
+async function gate(token) {
+  while (audioPaused && token === playToken) await new Promise(r => pauseWaiters.push(r));
+  return token === playToken;
+}
+async function waitMs(ms, token) {
+  let left = ms;
+  while (left > 0) {
+    if (!(await gate(token))) return false;
+    const step = Math.min(100, left); await sleep(step); left -= step;
+  }
+  return token === playToken;
+}
+function playClip(audio, token) {
+  return new Promise(res => {
+    if (!audio || token !== playToken) return res(false);
+    let settled = false;
+    const done = ok => { if (settled) return; settled = true; if (clipResolve === done) clipResolve = null; res(ok); };
+    clipResolve = done; currentAudio = audio;
+    audio.onended = () => done(true);
+    audio.onerror = () => done(false);
+    try { audio.currentTime = 0; } catch(e) {}
+    audio.playbackRate = curRate();
+    const p = audio.play();
+    if (p && p.catch) p.catch(e => { if (audioPaused && e && e.name === "AbortError") return; done(false); });
+  });
+}
+function toggleAudioPause() {
+  if (!playing) return;
+  if (!audioPaused) {
+    audioPaused = true;
+    if (currentAudio && !currentAudio.paused) currentAudio.pause();
+    pauseBtn.textContent = "재개";
+  } else {
+    audioPaused = false;
+    if (clipResolve && currentAudio && currentAudio.paused) {
+      const p = currentAudio.play(); if (p && p.catch) p.catch(() => { if (clipResolve) clipResolve(false); });
+    }
+    releasePause();
+    pauseBtn.textContent = "일시정지";
+  }
+}
+
+// ── mp3 모드 ──
 function rebuildMp3Players() {
-  if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; }
+  if (currentAudio) { try { currentAudio.pause(); currentAudio.currentTime = 0; } catch(e) {} }
   mp3Players = SENTENCES.map((_,i) => { const a = new Audio(mp3Url(currentCombo, i)); a.preload = "metadata"; return a; });
+  enPlayers = enOnlyMp3 ? SENTENCES.map((_,i) => { const a = new Audio(enUrl(i)); a.preload = "none"; return a; }) : [];
 }
 function setupMp3Mode() {
   mode = "mp3";
   // combo 드롭다운 채우기
   const sel = document.getElementById("comboSel"); sel.innerHTML = "";
   VOICE_COMBOS.forEach(c => { const o = document.createElement("option"); o.value = c.id; o.textContent = c.label; sel.appendChild(o); });
-  const saved = localStorage.getItem(STORAGE_COMBO);
+  const saved = lsGet(STORAGE_COMBO);
   currentCombo = (saved && VOICE_COMBOS.find(c => c.id === saved)) ? saved : "FF";
   sel.value = currentCombo;
   sel.addEventListener("change", e => {
     currentCombo = e.target.value;
-    localStorage.setItem(STORAGE_COMBO, currentCombo);
-    rebuildMp3Players();
+    lsSet(STORAGE_COMBO, currentCombo);
+    stopAll(); rebuildMp3Players();
     const c = VOICE_COMBOS.find(x => x.id === currentCombo);
     setStatus("Edge Neural · " + (c ? c.label : currentCombo), "ok");
   });
@@ -136,37 +245,77 @@ function setupMp3Mode() {
   comboRow.style.display = "flex"; voiceRow.style.display = "none";
   wakeBtn.classList.remove("show"); ttsHint.style.display = "none";
   playAllBtn.disabled = false;
-  debugEl.textContent = "진단: MP3 모드 · audio/" + FILE_DATE + "/" + currentCombo + "/";
+  debugEl.textContent = "진단: MP3 모드 · audio/" + FILE_DATE + "/ · 영어만 음성 " + (enOnlyMp3 ? "있음" : "준비 중");
 }
-async function playAllMp3() {
-  playing = true;
-  for (let i = 0; i < mp3Players.length; i++) {
-    if (!playing) break;
-    setActiveCard(i);
-    currentAudio = mp3Players[i];
-    currentAudio.playbackRate = parseFloat(document.getElementById("rate").value);
-    currentAudio.currentTime = 0;
-    await new Promise(res => { currentAudio.onended = () => res(); currentAudio.onerror = () => res(); const p = currentAudio.play(); if (p && p.catch) p.catch(() => res()); });
-    updateProgress(((i+1)/mp3Players.length)*100);
-    if (i < mp3Players.length-1 && playing) await sleep(700);
+// 영어만: 영어 1회짜리 mp3를 MP3_REPEATS번, 사이에 따라 말할 틈(문장 길이만큼, 1~2.5초)을 두고 재생
+function enGapMs(a) {
+  const d = (a && isFinite(a.duration) && a.duration > 0) ? a.duration : 2;
+  return Math.round(Math.min(2500, Math.max(1000, d * 1000 / curRate())));
+}
+async function playSentenceAudio(i, token) {
+  if (repeatMode === "en" && enOnlyMp3 && enPlayers[i]) {
+    for (let r = 0; r < MP3_REPEATS; r++) {
+      if (!(await gate(token))) return false;
+      const ok = await playClip(enPlayers[i], token);
+      if (token !== playToken) return false;
+      if (!ok) break;
+      if (r < MP3_REPEATS-1 && !(await waitMs(enGapMs(enPlayers[i]), token))) return false;
+    }
+    return token === playToken;
   }
-  setActiveCard(-1); playing = false;
+  if (!(await gate(token))) return false;
+  await playClip(mp3Players[i], token);
+  return token === playToken;
 }
-function playOneMp3(i) {
-  if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; }
-  playing = true; setActiveCard(i);
-  currentAudio = mp3Players[i];
-  currentAudio.playbackRate = parseFloat(document.getElementById("rate").value);
-  currentAudio.currentTime = 0;
-  currentAudio.onended = () => { setActiveCard(-1); playing = false; };
-  currentAudio.onerror = () => { setActiveCard(-1); playing = false; };
-  const p = currentAudio.play(); if (p && p.catch) p.catch(() => { setActiveCard(-1); playing = false; });
+async function playDialogueLines(from, to, token, onLine) {
+  for (let j = from; j <= to; j++) {
+    if (!(await gate(token))) return false;
+    setActiveLine(j);
+    await playClip(dlgPlayers[j], token);
+    if (token !== playToken) return false;
+    if (onLine) onLine(j);
+    if (j < to && !(await waitMs(500, token))) return false;
+  }
+  setActiveLine(-1);
+  return true;
 }
-function pauseMp3() { if (!currentAudio) return; if (!currentAudio.paused) { currentAudio.pause(); document.getElementById("pause").textContent = "재개"; } else { currentAudio.play(); document.getElementById("pause").textContent = "일시정지"; } }
-function stopMp3() { playing = false; if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; } setActiveCard(-1); updateProgress(0); }
+async function playAllAudio() {
+  const token = beginPlayback("audio");
+  const nDlg = dlgPlayers.length, total = SENTENCES.length + nDlg;
+  updateProgress(0);
+  for (let i = 0; i < SENTENCES.length; i++) {
+    setActiveCard(i);
+    if (!(await playSentenceAudio(i, token))) return;
+    updateProgress(((i+1)/total)*100);
+    if (i < SENTENCES.length-1 && !(await waitMs(700, token))) return;
+  }
+  setActiveCard(-1);
+  if (nDlg) {
+    if (!(await waitMs(1200, token))) return;
+    if (!(await playDialogueLines(0, nDlg-1, token, j => updateProgress(((SENTENCES.length+j+1)/total)*100)))) return;
+  }
+  endPlayback(token, true);
+}
+async function playOneAudio(i) {
+  const token = beginPlayback("audio");
+  setActiveCard(i);
+  await playSentenceAudio(i, token);
+  endPlayback(token, false);
+}
+async function playDialogue(from, to) {
+  if (!dlgPlayers.length) return;
+  const token = beginPlayback("audio");
+  setActiveCard(-1); updateProgress(0);
+  const n = to - from + 1;
+  await playDialogueLines(from, to, token, j => updateProgress(((j-from+1)/n)*100));
+  endPlayback(token, false);
+}
+
+// ── OS 음성(폴백) 모드 ──
 function setupTtsMode() {
   mode = "tts"; modeBadge.className = "tts"; modeBadge.textContent = "OS 음성 (폴백)";
   ttsHint.style.display = "block"; voiceRow.style.display = "flex"; comboRow.style.display = "none";
+  if (!synth) { setStatus("이 브라우저는 음성 합성을 지원하지 않습니다", "err"); return; }
   setStatus("음성 로딩 중..."); startTtsLoad();
 }
 function setDebugTts() {
@@ -185,7 +334,7 @@ function populateVoiceSelect(id, langPrefix, key) {
   sel.innerHTML = '<option value="">자동 선택</option>';
   const cands = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(langPrefix.toLowerCase())).sort((a,b) => a.name.localeCompare(b.name));
   cands.forEach(v => { const o = document.createElement("option"); o.value = v.name; o.textContent = v.name + " (" + v.lang + ")"; sel.appendChild(o); });
-  const saved = localStorage.getItem(key);
+  const saved = lsGet(key);
   if (saved && cands.find(v => v.name === saved)) sel.value = saved;
   else if (cur) sel.value = cur;
 }
@@ -221,6 +370,7 @@ function startTtsLoad() {
   }
 }
 wakeBtn.addEventListener("click", () => {
+  if (!synth) return;
   setStatus("활성화 중...", "warn");
   try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; u.rate = 10; synth.speak(u); } catch(e) {}
   let polls = 0;
@@ -238,44 +388,121 @@ function speakOne(text, voice, lang, rate) {
 function buildQueueForSentence(idx, repeats) {
   const s = SENTENCES[idx]; const ops = [];
   for (let r = 0; r < repeats; r++) {
+    if (repeatMode === "en") {
+      if (voiceEN) ops.push({type:"speak", text:s.en, voice:voiceEN, lang:"en-US"});
+      if (r < repeats-1) ops.push({type:"wait", ms:1500});
+      continue;
+    }
     if (voiceEN) { ops.push({type:"speak", text:s.en, voice:voiceEN, lang:"en-US"}); ops.push({type:"wait", ms:280}); }
     if (voiceKO) ops.push({type:"speak", text:s.ko, voice:voiceKO, lang:"ko-KR"});
     if (r < repeats-1) ops.push({type:"wait", ms:550});
   }
   return ops;
 }
-async function runQueueTts() {
-  playing = true;
-  while (qIdx < queue.length && playing) {
+async function runQueueTts(token) {
+  while (qIdx < queue.length && token === playToken) {
     const op = queue[qIdx];
     if (op.cardIdx !== undefined && op.cardIdx !== currentCardIdx) setActiveCard(op.cardIdx);
-    if (op.type === "speak") { const rate = parseFloat(document.getElementById("rate").value); await speakOne(op.text, op.voice, op.lang, rate); }
+    if (op.type === "speak") await speakOne(op.text, op.voice, op.lang, curRate());
     else if (op.type === "wait") await sleep(op.ms);
-    qIdx++; updateProgress((qIdx/queue.length)*100); if (!playing) break;
+    if (token !== playToken) return false;
+    qIdx++; updateProgress((qIdx/queue.length)*100);
   }
-  if (qIdx >= queue.length) { playing = false; setActiveCard(-1); updateProgress(100); }
+  return token === playToken;
 }
+
+// ── 반복 방식 (영어+한국어 / 영어만) ──
+function repeatCount() { return mode === "tts" ? (parseInt(document.getElementById("repeats").value, 10) || 5) : MP3_REPEATS; }
+function updateRepeatLabels() {
+  const n = repeatCount();
+  const label = repeatMode === "en" ? "이 문장만 영어 " + n + "번" : "이 문장만 " + n + "쌍";
+  document.querySelectorAll(".play-one").forEach(b => { b.textContent = label; });
+}
+function applyRepeatAvailability() {
+  const enOpt = repeatSel.querySelector('option[value="en"]');
+  const unavailable = mode === "mp3" && !enOnlyMp3;
+  enOpt.disabled = unavailable;
+  enOpt.textContent = unavailable ? "영어만 (음성 준비 중)" : "영어만";
+  repeatMode = (lsGet(STORAGE_REPEAT) === "en" && !unavailable) ? "en" : "enko";
+  repeatSel.value = repeatMode;
+  updateRepeatLabels();
+}
+repeatSel.addEventListener("change", () => {
+  repeatMode = repeatSel.value === "en" ? "en" : "enko";
+  lsSet(STORAGE_REPEAT, repeatMode);
+  stopAll(); updateRepeatLabels();
+});
+document.getElementById("repeats").addEventListener("change", updateRepeatLabels);
+document.getElementById("rate").addEventListener("change", () => { if (currentAudio && !currentAudio.paused) currentAudio.playbackRate = curRate(); });
+
+// ── 미니 챌린지 대화 (audio/{날짜}/dialogue.json, 화자별 목소리) ──
+async function loadDialogue() {
+  if (!FILE_DATE || !window.fetch) return;
+  try {
+    const r = await fetch("audio/" + FILE_DATE + "/dialogue.json", {cache:"no-cache"});
+    if (!r.ok) return;
+    const d = await r.json();
+    if (!d || !Array.isArray(d.lines) || !d.lines.length) return;
+    DIALOGUE = d; renderDialogue();
+  } catch(e) {}
+}
+function renderDialogue() {
+  const speakers = Array.isArray(DIALOGUE.speakers) ? DIALOGUE.speakers : [];
+  const order = speakers.map(s => s.name);
+  DIALOGUE.lines.forEach(l => { if (order.indexOf(l.speaker) < 0) order.push(l.speaker); });
+  const chip = name => { const b = document.createElement("span"); b.className = "spk spk-" + Math.min(Math.max(order.indexOf(name), 0), 2); b.textContent = name; return b; };
+  const keyEl = document.getElementById("dlgKey");
+  if (DIALOGUE.key) { keyEl.textContent = "핵심 문장 · " + DIALOGUE.key; keyEl.hidden = false; }
+  const voicesEl = document.getElementById("dlgVoices"); voicesEl.innerHTML = "";
+  speakers.forEach(s => {
+    const item = document.createElement("span"); item.className = "dlg-voice";
+    item.appendChild(chip(s.name)); item.appendChild(document.createTextNode(s.label || s.voice || ""));
+    voicesEl.appendChild(item);
+  });
+  const tip = document.createElement("span"); tip.textContent = "· 줄을 누르면 그 줄만 재생"; voicesEl.appendChild(tip);
+  const box = document.getElementById("dlgLines"); box.innerHTML = "";
+  dlgPlayers = DIALOGUE.lines.map((l, j) => {
+    const row = document.createElement("div"); row.className = "dlg-line"; row.setAttribute("role", "button"); row.tabIndex = 0;
+    const t = document.createElement("span"); t.className = "dlg-en"; t.textContent = l.en;
+    row.appendChild(chip(l.speaker)); row.appendChild(t);
+    row.addEventListener("click", () => playDialogue(j, j));
+    row.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); playDialogue(j, j); } });
+    box.appendChild(row);
+    const a = new Audio("audio/" + FILE_DATE + "/" + l.file); a.preload = "none"; return a;
+  });
+  document.getElementById("dialogue").hidden = false;
+}
+document.getElementById("dlgPlay").addEventListener("click", () => { if (dlgPlayers.length) playDialogue(0, dlgPlayers.length-1); });
+
+// ── 버튼 ──
 playAllBtn.addEventListener("click", async () => {
-  if (mode === "mp3") { stopMp3(); await playAllMp3(); return; }
+  if (mode === "mp3") { playAllAudio(); return; }
+  if (mode !== "tts") return;
   if (!voicesReady) { wakeBtn.click(); return; }
-  const repeats = parseInt(document.getElementById("repeats").value, 10);
-  synth.cancel(); queue = [];
+  const repeats = repeatCount();
+  const token = beginPlayback("tts");
+  queue = [];
   for (let i = 0; i < SENTENCES.length; i++) {
     const ops = buildQueueForSentence(i, repeats).map(op => Object.assign({}, op, {cardIdx:i}));
     queue.push(...ops);
     if (i < SENTENCES.length-1) queue.push({type:"wait", ms:1300, cardIdx:i});
   }
-  qIdx = 0; runQueueTts();
+  qIdx = 0;
+  if (!(await runQueueTts(token))) return;
+  if (dlgPlayers.length) {
+    activeKind = "audio"; setActiveCard(-1);
+    if (!(await waitMs(1200, token))) return;
+    if (!(await playDialogueLines(0, dlgPlayers.length-1, token))) return;
+  }
+  endPlayback(token, true);
 });
-document.getElementById("pause").addEventListener("click", () => {
-  if (mode === "mp3") { pauseMp3(); return; }
-  if (synth.speaking && !synth.paused) { synth.pause(); document.getElementById("pause").textContent = "재개"; }
-  else if (synth.paused) { synth.resume(); document.getElementById("pause").textContent = "일시정지"; }
+pauseBtn.addEventListener("click", () => {
+  if (activeKind === "audio") { toggleAudioPause(); return; }
+  if (!synth) return;
+  if (synth.speaking && !synth.paused) { synth.pause(); pauseBtn.textContent = "재개"; }
+  else if (synth.paused) { synth.resume(); pauseBtn.textContent = "일시정지"; }
 });
-document.getElementById("stop").addEventListener("click", () => {
-  if (mode === "mp3") { stopMp3(); return; }
-  playing = false; synth.cancel(); qIdx = queue.length; setActiveCard(-1); updateProgress(0);
-});
+document.getElementById("stop").addEventListener("click", stopAll);
 function render() {
   const root = document.getElementById("sentences"); root.innerHTML = "";
   SENTENCES.forEach((s,i) => {
@@ -284,21 +511,29 @@ function render() {
     root.appendChild(div);
   });
   document.querySelectorAll(".play-one").forEach(btn => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       const i = parseInt(btn.dataset.i, 10);
-      if (mode === "mp3") { playOneMp3(i); return; }
+      if (mode === "mp3") { playOneAudio(i); return; }
+      if (mode !== "tts") return;
       if (!voicesReady) { wakeBtn.click(); return; }
-      const repeats = parseInt(document.getElementById("repeats").value, 10);
-      synth.cancel();
-      queue = buildQueueForSentence(i, repeats).map(op => Object.assign({}, op, {cardIdx:i}));
-      qIdx = 0; setActiveCard(i); runQueueTts();
+      const token = beginPlayback("tts");
+      queue = buildQueueForSentence(i, repeatCount()).map(op => Object.assign({}, op, {cardIdx:i}));
+      qIdx = 0; setActiveCard(i);
+      await runQueueTts(token);
+      endPlayback(token, false);
     });
   });
 }
-document.getElementById("enVoice").addEventListener("change", e => { if (e.target.value) localStorage.setItem(STORAGE_EN, e.target.value); else localStorage.removeItem(STORAGE_EN); updateActiveVoices(); });
-document.getElementById("koVoice").addEventListener("change", e => { if (e.target.value) localStorage.setItem(STORAGE_KO, e.target.value); else localStorage.removeItem(STORAGE_KO); updateActiveVoices(); });
+document.getElementById("enVoice").addEventListener("change", e => { if (e.target.value) lsSet(STORAGE_EN, e.target.value); else lsDel(STORAGE_EN); updateActiveVoices(); });
+document.getElementById("koVoice").addEventListener("change", e => { if (e.target.value) lsSet(STORAGE_KO, e.target.value); else lsDel(STORAGE_KO); updateActiveVoices(); });
 render();
-(async () => { const ok = await checkMp3Mode(); if (ok) setupMp3Mode(); else setupTtsMode(); })();
+applyRepeatAvailability();
+(async () => {
+  const ok = await checkMp3Mode();
+  if (ok) { enOnlyMp3 = await headOk(enUrl(0)); setupMp3Mode(); } else setupTtsMode();
+  applyRepeatAvailability();
+})();
+loadDialogue();
 </script>
 <!-- prev-nav:start -->
 <script>

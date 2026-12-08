@@ -1,0 +1,40 @@
+{
+  "date": "2026-06-03",
+  "source": "2026-06-03.md",
+  "key": "Could you let me know when to get off?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Excuse me, does this train go to Gangnam Station?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Yes, it does. But you'll have to transfer at the next stop.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Oh, thanks. Could you let me know when to get off?",
+      "file": "dialogue/03.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure, no problem.",
+      "file": "dialogue/04.mp3"
+    }
+  ]
+}

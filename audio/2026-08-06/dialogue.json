@@ -1,0 +1,35 @@
+{
+  "date": "2026-08-06",
+  "source": "2026-08-06.md",
+  "key": "Let's break the ice before the meeting starts.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "We have a few minutes before everyone joins.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Let's break the ice before the meeting starts.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Good idea — how about we each share one fun fact?",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

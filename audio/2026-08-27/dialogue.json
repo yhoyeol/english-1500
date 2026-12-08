@@ -1,0 +1,35 @@
+{
+  "date": "2026-08-27",
+  "source": "2026-08-27.md",
+  "key": "Can we reach a compromise on this issue?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I think we should launch next week.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "I'd like to weigh in on this point — I think we need more testing time.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Fair enough. Can we reach a compromise on this issue?",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

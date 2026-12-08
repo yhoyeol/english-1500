@@ -1,0 +1,40 @@
+{
+  "date": "2026-05-15",
+  "source": "2026-05-15.md",
+  "key": "Cheer up, I'm here for you whenever you need me.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I had the worst day at work. My boss yelled at me again.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Oh no, that sounds rough. Don't take it personally — he was probably just stressed.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "I know, but it still hurts.",
+      "file": "dialogue/03.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Cheer up. I'm here for you whenever you need me.",
+      "file": "dialogue/04.mp3"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-07-24",
+  "source": "2026-07-24.md",
+  "key": "It'll take me a while to get up to speed.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "How's the new system working out for you?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Honestly, it'll take me a while to get up to speed.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "No worries, just let me know if you need any help.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

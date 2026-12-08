@@ -1,0 +1,35 @@
+{
+  "date": "2026-09-14",
+  "source": "2026-09-14.md",
+  "key": "Let's patch things up before it gets worse.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I've been upset since our argument yesterday.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Me too. Let's patch things up before it gets worse.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Sounds good. I really don't want to lose our friendship.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

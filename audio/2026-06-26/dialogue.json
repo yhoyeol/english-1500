@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-26",
+  "source": "2026-06-26.md",
+  "key": null,
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I have to give a speech in front of the whole company tomorrow.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Don't stress—you'll pull it off. You know this topic inside out.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Thanks. I guess I just need to believe in myself.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

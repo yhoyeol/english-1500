@@ -1,0 +1,35 @@
+{
+  "date": "2026-07-30",
+  "source": "2026-07-30.md",
+  "key": "I don't want to make a big deal out of it.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Could you please keep it down a bit? It's been noisy upstairs.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Oh, I'm so sorry! I didn't realize it was that loud.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "No worries — I don't want to make a big deal out of it.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

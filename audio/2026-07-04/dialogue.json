@@ -1,0 +1,35 @@
+{
+  "date": "2026-07-04",
+  "source": "2026-07-04.md",
+  "key": "Can we sync up before the call?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Can we sync up before the call?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure, do you have five minutes now?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Perfect, let's go over the agenda quickly.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

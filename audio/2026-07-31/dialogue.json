@@ -1,0 +1,35 @@
+{
+  "date": "2026-07-31",
+  "source": "2026-07-31.md",
+  "key": "I need to push back my hair appointment.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Do you still have your hair appointment today?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Actually, I need to push back my hair appointment.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "No problem, just let me know the new time.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

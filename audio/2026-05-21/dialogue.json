@@ -1,0 +1,35 @@
+{
+  "date": "2026-05-21",
+  "source": "2026-05-21.md",
+  "key": "Could you give me a hand with this?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Could you give me a hand with this report?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure, no problem. What do you need?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Thanks for being so understanding — I'll have it ready by tomorrow.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

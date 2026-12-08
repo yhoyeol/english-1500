@@ -1,0 +1,35 @@
+{
+  "date": "2026-05-25",
+  "source": "2026-05-25.md",
+  "key": "Congratulations on your promotion! You earned it.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Guess what? I got promoted to team lead!",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Congratulations on your promotion! You earned it.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Thanks! This calls for a celebration.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-08-10",
+  "source": "2026-08-10.md",
+  "key": "Let's go over the main points before we present.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Do you have a minute before the meeting?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure, what's up?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Let's go over the main points before we present.",
+      "file": "dialogue/03.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Good idea, I don't want to miss anything.",
+      "file": "dialogue/04.mp3"
+    }
+  ]
+}

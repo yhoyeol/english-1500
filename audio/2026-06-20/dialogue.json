@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-20",
+  "source": "2026-06-20.md",
+  "key": "Let's run through the agenda quickly before we get started.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Is everyone here? Let's run through the agenda quickly before we get started.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure. We have three items—project update, budget review, and AOB.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Perfect. Let's keep it under thirty minutes if we can.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-04",
+  "source": "2026-06-04.md",
+  "key": "I'm torn between these two options. Could you weigh in?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I'm torn between the Tokyo flight and the Osaka one. Could you weigh in?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Well, what matters more to you — price or schedule?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Honestly, I just don't want my flight to get bumped again.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

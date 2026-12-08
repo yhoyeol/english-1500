@@ -1,0 +1,35 @@
+{
+  "date": "2026-04-28",
+  "source": "2026-04-28.md",
+  "key": "I could use a coffee.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "You look exhausted. Are you okay?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "I'm dead tired. I could use a coffee. Want to grab one?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Sounds great. There's a new café around the corner.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

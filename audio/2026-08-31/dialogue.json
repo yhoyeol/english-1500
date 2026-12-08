@@ -1,0 +1,35 @@
+{
+  "date": "2026-08-31",
+  "source": "2026-08-31.md",
+  "key": "I want to make a good first impression.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Are you nervous about your interview tomorrow?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "A little. I want to make a good first impression.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Just relax and be yourself — you'll do great!",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

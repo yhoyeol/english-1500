@@ -1,0 +1,35 @@
+{
+  "date": "2026-05-14",
+  "source": "2026-05-14.md",
+  "key": "Could you keep me in the loop on this?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Hey, just dropping you a line to check in on the Q2 proposal.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Thanks. We're still finalizing the budget on our end.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Got it. Could you keep me in the loop on this? I'll get back to you by end of day with my comments.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

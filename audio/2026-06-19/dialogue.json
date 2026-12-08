@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-19",
+  "source": "2026-06-19.md",
+  "key": "You really went out of your way to help me out.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I stayed late to finish the report for you.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "You really went out of your way to help me out. I owe you one.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Don't worry about it! That's what teammates are for.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

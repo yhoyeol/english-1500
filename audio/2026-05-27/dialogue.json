@@ -1,0 +1,35 @@
+{
+  "date": "2026-05-27",
+  "source": "2026-05-27.md",
+  "key": "I'd love to, but I'll have to pass this time.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "We're going hiking this Saturday. Want to join us?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "I'd love to, but I'll have to pass this time. I already have plans.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "No worries — maybe next time!",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

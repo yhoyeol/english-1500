@@ -1,0 +1,35 @@
+{
+  "date": "2026-08-29",
+  "source": "2026-08-29.md",
+  "key": "I racked my brain for the perfect gift idea.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Did you find a birthday gift for Mina yet?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Not yet. I racked my brain for the perfect gift idea, but nothing feels special enough.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "What about a handwritten letter? That's always meaningful.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

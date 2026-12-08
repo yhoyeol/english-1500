@@ -1,0 +1,35 @@
+{
+  "date": "2026-09-11",
+  "source": "2026-09-11.md",
+  "key": "Could you fill up the tank, please?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Could you fill up the tank, please?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure, regular or premium?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Regular is fine. Could you check the tire pressure too?",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

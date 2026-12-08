@@ -1,0 +1,35 @@
+{
+  "date": "2026-04-27",
+  "source": "2026-04-27.md",
+  "key": "Could you fill me in on this?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Hey, sorry I was out yesterday. Could you fill me in on what I missed?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure, no problem. We finalized the Q2 budget and assigned tasks for next week.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Got it, thanks. I owe you one!",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

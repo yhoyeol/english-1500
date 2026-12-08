@@ -1,0 +1,40 @@
+{
+  "date": "2026-08-19",
+  "source": "2026-08-19.md",
+  "key": "Could you send a technician to take a look?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "My washing machine is making a strange noise.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Could you send a technician to take a look?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Sure, how soon can you fit me in for a repair?",
+      "file": "dialogue/03.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "We can have someone there by tomorrow afternoon.",
+      "file": "dialogue/04.mp3"
+    }
+  ]
+}

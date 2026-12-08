@@ -1,0 +1,35 @@
+{
+  "date": "2026-05-20",
+  "source": "2026-05-20.md",
+  "key": "I'm strapped for cash this month.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Hey, are you joining us for dinner on Friday?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "I'd love to, but I'm strapped for cash this month. Can we do next week instead?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "No worries! Let's do a potluck at my place.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

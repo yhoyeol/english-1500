@@ -1,0 +1,35 @@
+{
+  "date": "2026-08-20",
+  "source": "2026-08-20.md",
+  "key": "I finally sorted out my messy desk today.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "My desk has been a mess all week.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "I finally sorted out my messy desk today.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Nice! Now you're on top of everything.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

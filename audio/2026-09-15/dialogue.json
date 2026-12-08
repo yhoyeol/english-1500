@@ -1,0 +1,35 @@
+{
+  "date": "2026-09-15",
+  "source": "2026-09-15.md",
+  "key": "Could you pick up some bread on your way home?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I'm almost out of coffee, so I'll grab some today.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Oh, could you pick up some bread on your way home too?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Sure! Which aisle has the cooking oil, by the way? I need some too.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-07-13",
+  "source": "2026-07-13.md",
+  "key": "Let's map out our itinerary before we book flights.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "We should plan our trip soon.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Let's map out our itinerary before we book flights.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Good idea — I'll list the cities we want to visit.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

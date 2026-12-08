@@ -1,0 +1,35 @@
+{
+  "date": "2026-07-20",
+  "source": "2026-07-20.md",
+  "key": "Could you check out the engine for me?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "My car has been making a strange noise lately.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Could you check out the engine for me?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Sure, let me take a look right away.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

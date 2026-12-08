@@ -1,0 +1,35 @@
+{
+  "date": "2026-04-29",
+  "source": "2026-04-29.md",
+  "key": "Let me run this by you.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Hey, do you have a minute? Let me run this by you.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure, what's up?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "I want to send the proposal today. Are we on the same page?",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

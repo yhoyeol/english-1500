@@ -1,0 +1,35 @@
+{
+  "date": "2026-07-28",
+  "source": "2026-07-28.md",
+  "key": "Don't beat yourself up over this.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I totally messed up the presentation today.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Don't beat yourself up over this. It happens to everyone.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Thanks, I needed to hear that.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

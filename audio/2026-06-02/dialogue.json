@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-02",
+  "source": "2026-06-02.md",
+  "key": "You can count on me whenever you need help.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I'm really stressed about tomorrow's presentation.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Don't worry. You can count on me whenever you need help.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Thanks. I really owe you big time for this.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

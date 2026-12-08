@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-05",
+  "source": "2026-06-05.md",
+  "key": "Could you take out the trash on your way out?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I'm heading out to the store. Anything I should pick up?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Actually, could you take out the trash on your way out?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Sure thing. I'll grab the bag from the kitchen.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-30",
+  "source": "2026-06-30.md",
+  "key": "You've come a long way—don't sell yourself short.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I don't think I'm ready for the interview tomorrow.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "You've come a long way—don't sell yourself short.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Thanks, that really helps me feel more confident.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

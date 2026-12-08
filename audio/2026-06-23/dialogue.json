@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-23",
+  "source": "2026-06-23.md",
+  "key": "I'm beat after a long day—let's just order in tonight.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I'm beat after a long day—let's just order in tonight.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure! What are you in the mood for?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "I could really go for some pizza. Does that work for you?",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-09-08",
+  "source": "2026-09-08.md",
+  "key": "I'd like to book an appointment for a haircut.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Hi, I'd like to book an appointment for a haircut.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure, what time works for you tomorrow?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Around 3 PM would be great.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

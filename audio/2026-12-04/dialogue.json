@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-04",
+  "source": "2026-12-04.md",
+  "key": "I couldn't have done it without you.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Thank you for all your support this year. I couldn't have done it without you.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Aw, it was a team effort! Let's finish the year on a high note.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Definitely. Here's to another great year together!",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

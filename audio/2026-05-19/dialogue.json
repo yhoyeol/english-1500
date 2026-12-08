@@ -1,0 +1,35 @@
+{
+  "date": "2026-05-19",
+  "source": "2026-05-19.md",
+  "key": "Let's get the ball rolling on this project.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Everyone is here. Shall we start?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Yes, let's get the ball rolling on this project.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Great. First, could you send me the meeting agenda?",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

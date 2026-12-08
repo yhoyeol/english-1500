@@ -1,0 +1,35 @@
+{
+  "date": "2026-05-01",
+  "source": "2026-05-01.md",
+  "key": "I'll have the same as her.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Could I take a look at the menu, please?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Of course. Today's special is the salmon pasta.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Sounds great. I'll have the same as her, then.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

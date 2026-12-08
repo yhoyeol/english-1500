@@ -1,0 +1,35 @@
+{
+  "date": "2026-07-10",
+  "source": "2026-07-10.md",
+  "key": "Can I pick your brain about something?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Hey, can I pick your brain about something?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure, what's on your mind?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "I'm thinking about switching jobs. What do you think?",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

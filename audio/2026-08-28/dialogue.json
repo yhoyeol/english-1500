@@ -1,0 +1,35 @@
+{
+  "date": "2026-08-28",
+  "source": "2026-08-28.md",
+  "key": "Could you touch up this nail for me?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Could you touch up this nail for me? It got a little smudged.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure, no problem. Just give me a minute.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Thanks so much, I appreciate it.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-13",
+  "source": "2026-06-13.md",
+  "key": "If you ever need to talk, I'm all ears.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I've been going through a tough time at work lately.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "I'm sorry to hear that. If you ever need to talk, I'm all ears.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Thanks. That really means a lot to me.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-07-15",
+  "source": "2026-07-15.md",
+  "key": "Let's get down to business and start the meeting.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Good morning, everyone. Thanks for joining early.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Good morning! Should we grab coffee first?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Let's get down to business and start the meeting.",
+      "file": "dialogue/03.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sounds good, let's dive in.",
+      "file": "dialogue/04.mp3"
+    }
+  ]
+}

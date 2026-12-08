@@ -1,0 +1,35 @@
+{
+  "date": "2026-08-08",
+  "source": "2026-08-08.md",
+  "key": "Can we talk this over sometime this week?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I could really use some advice right now.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure, what's going on?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Can we talk this over sometime this week?",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-09-07",
+  "source": "2026-09-07.md",
+  "key": "Let's figure out our priorities for this week.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "We have too many tasks and not enough time.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Let's figure out our priorities for this week.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Good idea. Let's start with the urgent ones.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

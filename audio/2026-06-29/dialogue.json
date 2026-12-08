@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-29",
+  "source": "2026-06-29.md",
+  "key": "Could you watch my dog while I run some errands?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Hey, could you watch my dog while I run some errands?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure! How long will you be gone?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "About an hour. He just needs a short walk.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

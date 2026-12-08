@@ -1,0 +1,35 @@
+{
+  "date": "2026-05-06",
+  "source": "2026-05-06.md",
+  "key": null,
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Hey Mark! It's been ages! Let's catch up over coffee sometime.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Definitely! How about this Saturday afternoon?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Sounds great — I know a cozy spot near the station, and their cheesecake is to die for.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

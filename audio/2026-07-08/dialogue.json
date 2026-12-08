@@ -1,0 +1,40 @@
+{
+  "date": "2026-07-08",
+  "source": "2026-07-08.md",
+  "key": "Can I get something off my chest?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "You look a bit down today. Is everything okay?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Not really. Can I get something off my chest?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Of course, I'm all ears.",
+      "file": "dialogue/03.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Thanks so much for listening to me.",
+      "file": "dialogue/04.mp3"
+    }
+  ]
+}

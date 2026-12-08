@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-17",
+  "source": "2026-06-17.md",
+  "key": "Could you keep it down? I'm trying to focus here.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Could you keep it down? I'm trying to focus here.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Oh, I'm so sorry! Were we being too loud?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Just a little. No worries—thanks for understanding!",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

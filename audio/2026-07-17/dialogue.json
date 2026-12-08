@@ -1,0 +1,40 @@
+{
+  "date": "2026-07-17",
+  "source": "2026-07-17.md",
+  "key": "Could you look up my account balance for me?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I'm not sure how much I have left in my account.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Could you look up my account balance for me?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Sure, let me check that for you.",
+      "file": "dialogue/03.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Thanks, I really appreciate it.",
+      "file": "dialogue/04.mp3"
+    }
+  ]
+}

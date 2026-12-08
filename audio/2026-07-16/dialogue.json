@@ -1,0 +1,40 @@
+{
+  "date": "2026-07-16",
+  "source": "2026-07-16.md",
+  "key": "This stain won't come out no matter what.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I tried washing this shirt twice already.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "What's wrong with it?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "This stain won't come out no matter what.",
+      "file": "dialogue/03.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Let's just have it dry-cleaned instead.",
+      "file": "dialogue/04.mp3"
+    }
+  ]
+}

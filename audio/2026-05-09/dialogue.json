@@ -1,0 +1,35 @@
+{
+  "date": "2026-05-09",
+  "source": "2026-05-09.md",
+  "key": "What have you been up to lately?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Hey! Long time no see!",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "I know, right? What have you been up to lately?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Not much, just taking it easy this weekend. You?",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

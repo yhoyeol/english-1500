@@ -1,0 +1,35 @@
+{
+  "date": "2026-08-24",
+  "source": "2026-08-24.md",
+  "key": "Let's nail down the budget numbers by Friday.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Can we finalize the budget today?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Let's nail down the numbers by Friday instead.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Sounds good, I'll prepare the report by then.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

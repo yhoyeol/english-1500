@@ -1,0 +1,35 @@
+{
+  "date": "2026-07-06",
+  "source": "2026-07-06.md",
+  "key": "We're running a bit behind—could we get seated soon?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Hi, we have a reservation for two, but we're running a bit behind—could we get seated soon?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "No worries, your table is still ready. Right this way.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Thank you so much, we really appreciate it.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

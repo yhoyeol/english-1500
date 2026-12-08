@@ -1,0 +1,40 @@
+{
+  "date": "2026-06-01",
+  "source": "2026-06-01.md",
+  "key": "I'll loop you in once I hear back.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Any update from the vendor yet?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Not yet. I'm following up today.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Okay, thanks.",
+      "file": "dialogue/03.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "I'll loop you in once I hear back.",
+      "file": "dialogue/04.mp3"
+    }
+  ]
+}

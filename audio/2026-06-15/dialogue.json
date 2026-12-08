@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-15",
+  "source": "2026-06-15.md",
+  "key": "call off",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Are we still on for the barbecue this Saturday?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "I'm not sure—we might have to call it off if it keeps raining.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Let's just keep an eye on the forecast and decide Thursday.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

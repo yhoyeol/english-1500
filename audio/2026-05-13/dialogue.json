@@ -1,0 +1,35 @@
+{
+  "date": "2026-05-13",
+  "source": "2026-05-13.md",
+  "key": "Could you point me in the right direction?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Excuse me, I'm looking for City Hall. Could you point me in the right direction?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure. It's about a ten-minute walk that way.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Great. Is it within walking distance from here? Thanks a lot!",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

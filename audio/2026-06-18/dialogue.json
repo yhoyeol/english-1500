@@ -1,0 +1,40 @@
+{
+  "date": "2026-06-18",
+  "source": "2026-06-18.md",
+  "key": "Are there any side effects I should watch out for?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Are there any side effects I should watch out for?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "This might cause some drowsiness, so avoid driving after taking it.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Got it. How long does it take for this to kick in?",
+      "file": "dialogue/03.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Usually about thirty minutes.",
+      "file": "dialogue/04.mp3"
+    }
+  ]
+}

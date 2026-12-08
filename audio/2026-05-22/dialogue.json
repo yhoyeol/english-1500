@@ -1,0 +1,35 @@
+{
+  "date": "2026-05-22",
+  "source": "2026-05-22.md",
+  "key": "Can you back up my photos first?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "My screen cracked. Can you fix it?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure. Is this still under warranty?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "I think so. Can you back up my photos first?",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

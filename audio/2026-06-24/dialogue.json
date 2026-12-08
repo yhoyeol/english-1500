@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-24",
+  "source": "2026-06-24.md",
+  "key": "Let's put our heads together and figure this out.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "The client isn't happy with the proposal. I'm not sure what to change.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Let's put our heads together and figure this out. I have some ideas.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Great — I really appreciate you jumping in on this.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

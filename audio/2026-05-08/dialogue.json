@@ -1,0 +1,35 @@
+{
+  "date": "2026-05-08",
+  "source": "2026-05-08.md",
+  "key": "This is a steal at that price!",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "How much for this leather jacket?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "It's only fifty dollars.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Wow, this is a steal at that price! I'll take it.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

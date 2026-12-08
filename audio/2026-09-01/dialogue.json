@@ -1,0 +1,35 @@
+{
+  "date": "2026-09-01",
+  "source": "2026-09-01.md",
+  "key": "Let's stay on track with our current plan.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "We're a bit behind on the report.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "I know, let's stay on track with our current plan.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Sounds good, I'll prioritize it today.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

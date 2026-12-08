@@ -1,0 +1,35 @@
+{
+  "date": "2026-05-16",
+  "source": "2026-05-16.md",
+  "key": "Could you ring me up, please?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Hi, is this everything for you today?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Yes, could you ring me up, please?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Sure. Would you like a bag?",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

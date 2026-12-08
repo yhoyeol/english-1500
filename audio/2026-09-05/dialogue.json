@@ -1,0 +1,35 @@
+{
+  "date": "2026-09-05",
+  "source": "2026-09-05.md",
+  "key": "Let's give the house a once-over before guests arrive.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "The guests are coming in an hour. What should we do first?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Let's give the house a once-over before guests arrive.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Good idea, I'll start with the living room.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

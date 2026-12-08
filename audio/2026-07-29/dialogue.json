@@ -1,0 +1,35 @@
+{
+  "date": "2026-07-29",
+  "source": "2026-07-29.md",
+  "key": "I appreciate you being straight with me about it.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I think the report needs more data before we submit it.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "I appreciate you being straight with me about it.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Anytime — let's fix it together before the deadline.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

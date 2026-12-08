@@ -1,0 +1,40 @@
+{
+  "date": "2026-08-18",
+  "source": "2026-08-18.md",
+  "key": "I think I left my bag behind on the bus.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I think I left my bag behind on the bus.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Oh no, did you call the bus company?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Not yet, I'm heading to the lost and found first.",
+      "file": "dialogue/03.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Don't beat yourself up over it, I'm sure it'll turn up.",
+      "file": "dialogue/04.mp3"
+    }
+  ]
+}

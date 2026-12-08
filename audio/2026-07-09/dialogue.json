@@ -1,0 +1,35 @@
+{
+  "date": "2026-07-09",
+  "source": "2026-07-09.md",
+  "key": "I finally got around to fixing the leaky faucet.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Did you fix the faucet yet?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Yeah, I finally got around to fixing it last night.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "That's great! It was dripping for weeks.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

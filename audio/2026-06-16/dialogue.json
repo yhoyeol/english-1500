@@ -1,0 +1,40 @@
+{
+  "date": "2026-06-16",
+  "source": "2026-06-16.md",
+  "key": "Would you like to grab coffee and pick each other's brains?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "It's great to finally put a face to the name!",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Likewise! I've really enjoyed our email exchanges.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Would you like to grab coffee and pick each other's brains? I'd love to hear your thoughts on the new campaign.",
+      "file": "dialogue/03.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Absolutely—I'm free after two o'clock.",
+      "file": "dialogue/04.mp3"
+    }
+  ]
+}

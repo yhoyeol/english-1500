@@ -1,0 +1,35 @@
+{
+  "date": "2026-05-18",
+  "source": "2026-05-18.md",
+  "key": "I'm feeling under the weather today.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Hey, you don't look so great. Everything okay?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "I'm feeling under the weather today. I think I'm coming down with a cold.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Oh no — take care of yourself and get well soon. Let me know if there's anything I can do to help.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

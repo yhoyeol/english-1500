@@ -1,0 +1,35 @@
+{
+  "date": "2026-08-26",
+  "source": "2026-08-26.md",
+  "key": "Let's swing by the convenience store on our way back.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I'm starving. Can we swing by the convenience store on our way back?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure, I could use a snack too.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Great, let's grab something quick.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-05-11",
+  "source": "2026-05-11.md",
+  "key": "I'd like to check in. I have a reservation under the name Yoo.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "You",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "Front desk",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "You",
+      "en": "Hi, I'd like to check in, please. I have a reservation under the name Yoo.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "Front desk",
+      "en": "Welcome, Mr. Yoo. May I see your passport, please?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "You",
+      "en": "Sure. And could I get a wake-up call at seven? Also, is breakfast included in the room rate?",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

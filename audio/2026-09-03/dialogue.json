@@ -1,0 +1,35 @@
+{
+  "date": "2026-09-03",
+  "source": "2026-09-03.md",
+  "key": "You really made my day.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I brought you some coffee since you looked tired.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Aw, thank you! You really made my day.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Anytime — you'd do the same for me.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

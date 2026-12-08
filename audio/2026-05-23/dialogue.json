@@ -1,0 +1,35 @@
+{
+  "date": "2026-05-23",
+  "source": "2026-05-23.md",
+  "key": "Can I get a latte to go, please?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Hi, can I get a latte, please?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure. For here or to go?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "To go, please. And could you make it less sweet?",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

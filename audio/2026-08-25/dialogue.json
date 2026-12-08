@@ -1,0 +1,35 @@
+{
+  "date": "2026-08-25",
+  "source": "2026-08-25.md",
+  "key": "Could I set up automatic payments for my bills?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "I keep forgetting to pay my bills on time.",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Could I set up automatic payments for my bills?",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Sure, that'll save you a lot of hassle.",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

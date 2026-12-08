@@ -1,0 +1,40 @@
+{
+  "date": "2026-06-25",
+  "source": "2026-06-25.md",
+  "key": "I've been looking forward to this concert for months.",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Are you excited about tonight?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Definitely! I've been looking forward to this concert for months.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Me too! Could we grab a seat closer to the stage?",
+      "file": "dialogue/03.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Sure, let's try!",
+      "file": "dialogue/04.mp3"
+    }
+  ]
+}

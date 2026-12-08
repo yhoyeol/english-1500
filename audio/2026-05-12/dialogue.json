@@ -1,0 +1,35 @@
+{
+  "date": "2026-05-12",
+  "source": "2026-05-12.md",
+  "key": "How have you been holding up?",
+  "rate": "-5%",
+  "speakers": [
+    {
+      "name": "A",
+      "voice": "en-US-AriaNeural",
+      "label": "Aria (여)"
+    },
+    {
+      "name": "B",
+      "voice": "en-US-GuyNeural",
+      "label": "Guy (남)"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "A",
+      "en": "Hey, long time no see. How have you been holding up?",
+      "file": "dialogue/01.mp3"
+    },
+    {
+      "speaker": "B",
+      "en": "Hanging in there, thanks. Work's been crazy, and I'm not a morning person, so 6 AM meetings are killing me.",
+      "file": "dialogue/02.mp3"
+    },
+    {
+      "speaker": "A",
+      "en": "Oof, that's rough. Let's keep in touch — coffee next weekend?",
+      "file": "dialogue/03.mp3"
+    }
+  ]
+}

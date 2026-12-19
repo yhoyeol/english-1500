@@ -1,0 +1,675 @@
+{
+  "date": "2026-12-20",
+  "day": "weekly-review",
+  "rate": "-5%",
+  "repeats": 5,
+  "voiceEN": "en-US-AriaNeural",
+  "voiceKO": "ko-KR-InJoonNeural",
+  "sentences": [
+    {
+      "tag": "Owen (📞) · 연결 대사",
+      "en": "Jun! Where are you?",
+      "ko": "준! 어디야?",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 9 · 기본 일상",
+      "en": "I just got off the bus.",
+      "ko": "방금 버스에서 내렸어요.",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "I'm in front of the lodge now.",
+      "ko": "지금 산장 앞이야.",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Owen (📞) · 연결 대사",
+      "en": "Finally! Your plane landed at noon, right?",
+      "ko": "드디어! 비행기 12시에 내렸잖아, 그렇지?",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "Yes, but there's snow everywhere.",
+      "ko": "응, 근데 온통 눈이야.",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 9 · 기본 일상",
+      "en": "Traffic is a nightmare today.",
+      "ko": "오늘 교통이 정말 끔찍하네요.",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Owen (📞) · 연결 대사",
+      "en": "Welcome to Vermont in December! Go inside and get warm. I'll be there at four.",
+      "ko": "12월의 버몬트에 온 걸 환영해! 들어가서 몸 좀 녹여. 4시까지 갈게.",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "Welcome to Maple Ridge Lodge! Come in, come in!",
+      "ko": "메이플 리지 로지에 오신 걸 환영해요! 어서 들어오세요!",
+      "core": false,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 13 · 기본 일상",
+      "en": "It's freezing cold outside today.",
+      "ko": "오늘 밖이 진짜 춥네요.",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "And more snow is coming tonight. What can I do for you?",
+      "ko": "게다가 오늘 밤엔 눈이 더 온대요. 뭘 도와드릴까요?",
+      "core": false,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 12 · 상황별 회화 + 구동사",
+      "en": "I'd like to check in, please.",
+      "ko": "체크인하고 싶은데요.",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 12 · 비즈니스 기본",
+      "en": "I have a reservation under the name Yoo.",
+      "ko": "유 이름으로 예약했습니다.",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "Let me see... Yes, Mr. Yoo. One night, a king room with a mountain view.",
+      "ko": "어디 보자… 네, 유 고객님. 1박, 산 전망 킹룸이시네요.",
+      "core": false,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 12 · 상황별 회화",
+      "en": "Is breakfast included in the room rate?",
+      "ko": "조식이 객실 요금에 포함되어 있나요?",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "Of course! Breakfast is from seven to ten, right here by the fire. My blueberry pancakes are famous in this town.",
+      "ko": "물론이죠! 조식은 7시부터 10시까지, 바로 여기 벽난로 옆에서 드세요. 제 블루베리 팬케이크가 이 동네에선 꽤 유명하답니다.",
+      "core": false,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "Then I can't miss them!",
+      "ko": "그럼 절대 놓치면 안 되겠네요!",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 12 · 상황별 회화",
+      "en": "Could I get a wake-up call at seven, please?",
+      "ko": "7시에 모닝콜 부탁드려도 될까요?",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "Seven o'clock. Got it.",
+      "ko": "7시요. 알겠습니다.",
+      "core": false,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 13 · 기본 일상",
+      "en": "I overslept this morning.",
+      "ko": "오늘 아침에 늦잠 잤어요.",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "I almost missed my flight from Chicago!",
+      "ko": "시카고에서 오는 비행기를 놓칠 뻔했어요!",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "Oh, dear! Jet lag?",
+      "ko": "어머나! 시차 때문에요?",
+      "core": false,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 13 · 기본 일상 + 관용구",
+      "en": "I'm not a morning person.",
+      "ko": "저는 아침형 인간이 아니에요.",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "Then I'll call you twice — at seven and at seven-oh-five!",
+      "ko": "그럼 두 번 전화드릴게요. 7시에 한 번, 7시 5분에 한 번!",
+      "core": false,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Owen · ⭐ Day 11 · 관계·소통 + 관용구",
+      "en": "Long time no see!",
+      "ko": "오랜만이야!",
+      "core": true,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 8 · 관계·소통 + 관용구",
+      "en": "It's been ages since we last met.",
+      "ko": "우리 마지막으로 만난 지 정말 오래됐네요.",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "Six years? Seven?",
+      "ko": "6년? 7년?",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Owen · 연결 대사",
+      "en": "Six. My farewell party in Seoul — you sang karaoke for two hours!",
+      "ko": "6년. 서울에서 한 내 송별회 때 — 너 노래방에서 두 시간 동안 노래했잖아!",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "Don't remind me!",
+      "ko": "그 얘긴 꺼내지도 마!",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 11 · 관계·소통 + 구동사",
+      "en": "What have you been up to lately?",
+      "ko": "요즘 뭐 하고 지냈어?",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Owen · 연결 대사",
+      "en": "Well, I moved back to Vermont, got married, and... we had twins in August!",
+      "ko": "음, 버몬트로 돌아와서 결혼했고… 8월에 쌍둥이가 태어났어!",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "Twins? Congratulations!",
+      "ko": "쌍둥이? 축하해!",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 13 · 관계·소통 + 구동사",
+      "en": "How have you been holding up?",
+      "ko": "요즘 잘 버티고 있어요?",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Owen · 연결 대사",
+      "en": "Hanging in there. I haven't slept since August! Anyway, enough about me.",
+      "ko": "그럭저럭 버티는 중이야. 8월 이후로 잠을 제대로 못 잤어! 아무튼 내 얘긴 그만하고.",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Owen · ⭐ Day 11 · 관계·소통",
+      "en": "How's everything going with you?",
+      "ko": "요즘 다 잘 되고 있어?",
+      "core": true,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "Pretty good, thanks. Work is busy, but I love it. And my daughter turns ten next week.",
+      "ko": "꽤 괜찮아, 고마워. 일은 바빠도 재밌어. 그리고 딸이 다음 주면 열 살이 돼.",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "Owen Miller! I haven't seen you since the twins were born!",
+      "ko": "오웬 밀러! 쌍둥이 태어나고 나서 처음 보네!",
+      "core": false,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Owen · 연결 대사",
+      "en": "I know, Martha. Life is crazy these days.",
+      "ko": "그러게요, 마사. 요즘 정신이 하나도 없어요.",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Martha · ⭐ Day 8 · 관계·소통 + 구동사",
+      "en": "Let's catch up over coffee sometime.",
+      "ko": "언제 커피 한잔하면서 그동안 얘기 좀 해요.",
+      "core": true,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "And bring the babies!",
+      "ko": "아기들도 데려오고!",
+      "core": false,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Owen · 연결 대사",
+      "en": "Okay, let's talk business. Here's our sales report for this year.",
+      "ko": "자, 이제 일 얘기 하자. 이게 올해 판매 보고서야.",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "Thanks. There are a lot of numbers here.",
+      "ko": "고마워. 숫자가 많네.",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 9 · 비즈니스 기본 + 구동사",
+      "en": "Could you walk me through the report?",
+      "ko": "그 보고서 좀 처음부터 차근차근 설명해 주실래요?",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Owen · 연결 대사",
+      "en": "Sure... Actually, Priya wrote this report. She should be here by now. Let me call her.",
+      "ko": "물론이지… 아, 사실 이 보고서는 프리야가 썼어. 지금쯤 와 있어야 하는데. 전화해 볼게.",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Owen · 연결 대사",
+      "en": "Hi, Priya. Um... what are you doing right now?",
+      "ko": "안녕하세요, 프리야. 음… 지금 뭐 하고 있어요?",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Priya (📱) · ⭐ Day 11 · 기본 일상 + 구동사",
+      "en": "I'm just chilling out at home.",
+      "ko": "그냥 집에서 쉬고 있어.",
+      "core": true,
+      "speaker": "Priya"
+    },
+    {
+      "tag": "Priya (📱) · 연결 대사",
+      "en": "Why? What's wrong?",
+      "ko": "왜요? 무슨 일 있어요?",
+      "core": false,
+      "speaker": "Priya"
+    },
+    {
+      "tag": "Owen · 연결 대사",
+      "en": "The meeting with Mr. Yoo! It's today, at four!",
+      "ko": "유 매니저님이랑 미팅이요! 오늘 4시라고요!",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Priya (📱) · 연결 대사",
+      "en": "Today?! I thought it was next Friday! I'm so sorry, Mr. Yoo!",
+      "ko": "오늘이요?! 다음 주 금요일인 줄 알았어요! 정말 죄송해요, 유 매니저님!",
+      "core": false,
+      "speaker": "Priya"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "It's okay, Priya. Nice to meet you. Do you have the report with you?",
+      "ko": "괜찮아요, 프리야. 만나서 반가워요. 지금 보고서 갖고 계세요?",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Priya (📱) · 연결 대사",
+      "en": "Yes, it's on my laptop! Okay... Page one is this year's sales. Your stores in Korea sold twelve thousand jackets. That's thirty percent more than last year!",
+      "ko": "네, 노트북에 있어요! 자… 1페이지는 올해 판매 실적이에요. 한국 매장에서 재킷이 1만 2천 벌 팔렸어요. 작년보다 30퍼센트나 늘었어요!",
+      "core": false,
+      "speaker": "Priya"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "Wow, that's great news!",
+      "ko": "와, 정말 좋은 소식이네요!",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Priya (📱) · 연결 대사",
+      "en": "And page two is next year's plan: a lighter jacket in three new colors.",
+      "ko": "그리고 2페이지는 내년 계획이에요. 더 가벼운 재킷을 새로운 색상 세 가지로 낼 거예요.",
+      "core": false,
+      "speaker": "Priya"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "Perfect. That's very clear. Thank you, Priya.",
+      "ko": "완벽해요. 아주 명확하네요. 고마워요, 프리야.",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Owen · 연결 대사",
+      "en": "Great. I think we covered everything.",
+      "ko": "좋아요. 다 다룬 것 같네요.",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Owen · ⭐ Day 9 · 비즈니스 기본 + 구동사",
+      "en": "Let's wrap up this meeting.",
+      "ko": "이 회의 이쯤에서 마무리하시죠.",
+      "core": true,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Priya (📱) · 연결 대사",
+      "en": "Okay! I'll email you the final numbers tonight, Owen.",
+      "ko": "네! 최종 수치는 오늘 밤에 메일로 보낼게요, 오웬.",
+      "core": false,
+      "speaker": "Priya"
+    },
+    {
+      "tag": "Priya (📱) · ⭐ Day 9 · 비즈니스 기본 + 구동사",
+      "en": "I'll touch base with you later.",
+      "ko": "이따 다시 연락드릴게요.",
+      "core": true,
+      "speaker": "Priya"
+    },
+    {
+      "tag": "Owen · 연결 대사",
+      "en": "Thanks, Priya. Now go back to chilling out!",
+      "ko": "고마워요, 프리야. 이제 다시 가서 쉬어요!",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "Can I help you find anything, Mr. Yoo?",
+      "ko": "찾으시는 거 있으면 도와드릴까요, 고객님?",
+      "core": false,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 10 · 상황별 회화 + 구동사",
+      "en": "I'm just looking around, thanks.",
+      "ko": "그냥 둘러보는 중이에요, 감사합니다.",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "This is perfect for my daughter's birthday.",
+      "ko": "이거 딸 생일 선물로 딱이네요.",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 10 · 기본 일상",
+      "en": "How much does this cost?",
+      "ko": "이거 얼마예요?",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "That one is twenty-five dollars. My mother knitted it by hand.",
+      "ko": "그건 25달러예요. 저희 어머니가 손으로 직접 뜨신 거예요.",
+      "core": false,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Owen · 연결 대사",
+      "en": "Only twenty-five dollars?",
+      "ko": "25달러밖에 안 한다고?",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Owen · ⭐ Day 10 · 상황별 회화 + 관용구",
+      "en": "This is a steal at that price!",
+      "ko": "이 가격이면 거저나 다름없어요!",
+      "core": true,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "You're right. I'll take it.",
+      "ko": "그러게. 이걸로 할게요.",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 10 · 상황별 회화",
+      "en": "Do you take credit cards?",
+      "ko": "신용카드 받으세요?",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "We do! And how about this rocking chair? My husband made it. I can ship it to Seoul!",
+      "ko": "그럼요! 그리고 이 흔들의자는 어떠세요? 제 남편이 직접 만들었어요. 서울까지 배송해 드릴 수 있어요!",
+      "core": false,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "It's beautiful... but it's eight hundred dollars.",
+      "ko": "정말 멋지네요… 근데 800달러네요.",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 10 · 기본 일상 + 구동사",
+      "en": "Let me think it over.",
+      "ko": "좀 더 생각해 볼게요.",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Owen · 연결 대사",
+      "en": "That means no.",
+      "ko": "그건 안 산다는 뜻이죠.",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "I heard that, Owen Miller!",
+      "ko": "다 들었다, 오웬 밀러!",
+      "core": false,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "Here you go. My grandmother's chicken pot pie.",
+      "ko": "자, 드세요. 우리 할머니 레시피로 만든 치킨 팟파이예요.",
+      "core": false,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 8 · 상황별 회화 + 관용구",
+      "en": "This dish is to die for!",
+      "ko": "이 음식 정말 끝내줘요!",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "Thank you! It's the most popular dish in town.",
+      "ko": "고마워요! 이 동네에서 제일 인기 있는 메뉴랍니다.",
+      "core": false,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 8 · 상황별 회화",
+      "en": "Could I get a refill, please?",
+      "ko": "리필 좀 해주실 수 있나요?",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "Your coffee is great, too.",
+      "ko": "커피도 정말 맛있네요.",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "So, Owen, any plans for the weekend?",
+      "ko": "그래서 오웬, 주말에 무슨 계획 있어?",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Owen · 연결 대사",
+      "en": "Believe it or not, my in-laws are taking the twins for two days.",
+      "ko": "믿기 힘들겠지만, 장인어른 장모님이 이틀 동안 쌍둥이를 봐 주시기로 했어.",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Owen · ⭐ Day 11 · 기본 일상",
+      "en": "I'm just taking it easy this weekend.",
+      "ko": "이번 주말은 그냥 쉬엄쉬엄 보낼 거야.",
+      "core": true,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Owen · 연결 대사",
+      "en": "What about you? When's your flight?",
+      "ko": "넌? 비행기 몇 시야?",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "Tomorrow at two. Oh! That reminds me.",
+      "ko": "내일 2시. 아! 그러고 보니.",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 12 · 비즈니스 기본 + 구동사",
+      "en": "I need to print out my boarding pass.",
+      "ko": "탑승권을 출력해야 해요.",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "There's a printer behind the front desk. Just email it to me, and I'll print it for you.",
+      "ko": "프런트 뒤에 프린터가 있어요. 저한테 이메일로 보내 주시면 출력해 드릴게요.",
+      "core": false,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "Thank you, Martha.",
+      "ko": "고마워요, 마사.",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 8 · 상황별 회화",
+      "en": "I'd like the check, please.",
+      "ko": "계산서 좀 부탁드립니다.",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "Oh, there's no check, honey. Owen already paid for everything.",
+      "ko": "어머, 계산서는 없어요. 오웬이 벌써 다 계산했는걸요.",
+      "core": false,
+      "speaker": "Martha"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "Owen! When did you do that?",
+      "ko": "오웬! 언제 그랬어?",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Owen · 연결 대사",
+      "en": "While you were 'thinking over' that rocking chair!",
+      "ko": "네가 흔들의자를 '좀 더 생각해 보는' 동안에!",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Owen · 연결 대사",
+      "en": "It was so good to see you, Jun. Have a safe flight tomorrow.",
+      "ko": "정말 반가웠어, 준. 내일 조심히 들어가.",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "You too, Owen. Say hi to your wife and the twins.",
+      "ko": "나도 반가웠어, 오웬. 아내랑 쌍둥이한테 안부 전해 줘.",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Yoo · ⭐ Day 13 · 관계·소통 + 관용구",
+      "en": "Let's keep in touch.",
+      "ko": "계속 연락하고 지내요.",
+      "core": true,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Owen · 연결 대사",
+      "en": "Definitely. Next time, I'll visit Seoul... with the twins!",
+      "ko": "당연하지. 다음엔 내가 서울에 갈게… 쌍둥이 데리고!",
+      "core": false,
+      "speaker": "Owen"
+    },
+    {
+      "tag": "Yoo · 연결 대사",
+      "en": "Then I'll book the karaoke room!",
+      "ko": "그럼 내가 노래방 예약해 둘게!",
+      "core": false,
+      "speaker": "Yoo"
+    },
+    {
+      "tag": "Martha · 연결 대사",
+      "en": "Good night, Mr. Yoo. See you at seven... and at seven-oh-five!",
+      "ko": "안녕히 주무세요, 고객님. 7시에 봬요… 7시 5분에도요!",
+      "core": false,
+      "speaker": "Martha"
+    }
+  ]
+}

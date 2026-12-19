@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>주간 상황극 복습 · 2026-12-20</title>
+<style>
+  :root { --bg:#0f1115; --card:#1a1d24; --card2:#232732; --text:#e6e8ee; --muted:#8a93a6; --accent:#6ea8fe; --accent2:#ffb86b; --tag:#2d3142; --en:#aee0ff; --ko:#ffd6a8; --border:#2c3140; --ok:#5fd07c; --warn:#ffb86b; --err:#ff7a7a; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif; line-height:1.5; max-width:820px; margin-left:auto; margin-right:auto; }
+  header { margin-bottom:24px; }
+  h1 { font-size:22px; margin:0 0 6px 0; }
+  .sub { color:var(--muted); font-size:14px; }
+  #wakeBtn { display:none; width:100%; background:var(--accent2); color:#0b1220; border:0; border-radius:10px; padding:14px; font-weight:700; font-size:15px; cursor:pointer; margin-bottom:14px; }
+  #wakeBtn.show { display:block; }
+  #controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:var(--card); padding:14px; border-radius:12px; border:1px solid var(--border); margin-bottom:18px; position:sticky; top:8px; z-index:10; }
+  button { background:var(--accent); color:#0b1220; border:0; border-radius:8px; padding:10px 14px; font-weight:600; font-size:14px; cursor:pointer; }
+  button.secondary { background:var(--card2); color:var(--text); border:1px solid var(--border); }
+  button:disabled { opacity:0.5; cursor:not-allowed; }
+  select { background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:14px; max-width:240px; }
+  label { color:var(--muted); font-size:13px; display:flex; align-items:center; gap:6px; }
+  #voiceStatus { margin-left:auto; font-size:12px; color:var(--muted); }
+  #voiceStatus.ok { color:var(--ok); }
+  #voiceStatus.warn { color:var(--warn); }
+  #voiceStatus.err { color:var(--err); }
+  .combo-row, .voice-row { display:flex; gap:8px; flex-wrap:wrap; flex-basis:100%; padding-top:6px; border-top:1px dashed var(--border); margin-top:4px; }
+  #debugInfo { font-size:11px; color:var(--muted); margin-top:6px; flex-basis:100%; word-break:break-all; }
+  #modeBadge { font-size:11px; padding:3px 8px; border-radius:6px; margin-left:6px; }
+  #modeBadge.mp3 { background:rgba(95,208,124,0.15); color:var(--ok); border:1px solid rgba(95,208,124,0.3); }
+  #modeBadge.tts { background:rgba(255,184,107,0.15); color:var(--warn); border:1px solid rgba(255,184,107,0.3); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:14px; }
+  .card.active { outline:2px solid var(--accent); }
+  .card-head { display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap; }
+  .num { font-weight:700; color:var(--accent2); }
+  .tag { background:var(--tag); color:var(--muted); padding:3px 8px; border-radius:6px; font-size:12px; }
+  .en { font-size:18px; font-weight:600; color:var(--en); margin:4px 0; }
+  .ko { font-size:15px; color:var(--ko); margin:0 0 10px 0; }
+  .play-one { background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:13px; cursor:pointer; }
+  .play-one.playing { background:var(--accent); color:#0b1220; border-color:var(--accent); }
+  .progress { height:4px; background:var(--card2); border-radius:2px; margin-top:10px; overflow:hidden; flex-basis:100%; }
+  .progress > .bar { height:100%; width:0%; background:var(--accent); transition:width 0.2s ease; }
+  footer { margin-top:24px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; text-align:center; }
+  .hint { background:rgba(110,168,254,0.08); border:1px solid rgba(110,168,254,0.25); padding:10px 12px; border-radius:8px; font-size:13px; color:var(--muted); margin-bottom:14px; }
+  /* prev-nav:start */
+  .prev-nav { margin-top:12px; }
+  .prev-nav-btn { display:inline-flex; align-items:center; gap:8px; min-height:40px; background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 14px; font-size:14px; font-weight:600; text-decoration:none; }
+  .prev-nav-btn[href]:hover, .prev-nav-btn[href]:focus-visible { border-color:var(--accent); color:var(--accent); }
+  .prev-nav-btn:not([href]) { opacity:0.55; cursor:default; }
+  .prev-nav-date { color:var(--muted); font-weight:400; font-size:13px; }
+  /* prev-nav:end */
+  .dlg { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin:22px 0 14px; }
+  .dlg-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .dlg-title { font-weight:700; font-size:16px; }
+  .dlg-key { color:var(--muted); font-size:13px; margin-top:6px; }
+  .dlg-voices { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; color:var(--muted); font-size:12px; margin:10px 0 8px; }
+  .dlg-voice { display:inline-flex; align-items:center; gap:6px; }
+  .dlg-line { display:flex; gap:10px; align-items:flex-start; padding:10px; border-radius:10px; border:1px solid transparent; cursor:pointer; }
+  .dlg-line:hover { background:var(--card2); }
+  .dlg-line.active { background:var(--card2); border-color:var(--accent); }
+  .spk { flex:none; min-width:30px; height:26px; padding:0 9px; border-radius:13px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; white-space:nowrap; }
+  .spk-0 { background:rgba(110,168,254,0.16); color:var(--accent); }
+  .spk-1 { background:rgba(255,184,107,0.16); color:var(--accent2); }
+  .spk-2 { background:rgba(95,208,124,0.16); color:var(--ok); }
+  .dlg-en { color:var(--en); font-size:16px; line-height:1.45; padding-top:2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>주간 상황극 복습 · 2026-12-20 (일) <span id="modeBadge"></span></h1>
+  <div class="sub">폭설 속 버몬트 산장 출장 상황극 · ⭐ 핵심 30문장 + 연결 대사 65줄 · 대사 순서대로 재생</div>
+  <!-- prev-nav:start -->
+  <nav class="prev-nav" id="prevNav" aria-label="회차 이동"><a class="prev-nav-btn" id="prevNavBtn" aria-disabled="true">◀ 이전 회차</a></nav>
+  <!-- prev-nav:end -->
+</header>
+<div class="hint" id="ttsHint" style="display:none;">iOS 음성 폴백 모드: 설정 → 손쉬운 사용 → 음성 콘텐츠 → 음성 → 한국어에서 Yuna/Sora 다운로드 권장.</div>
+<button id="wakeBtn">음성 시스템 활성화 (한 번만 누르세요)</button>
+<div id="controls">
+  <button id="playAll" disabled>전체 재생</button>
+  <button id="pause" class="secondary">일시정지</button>
+  <button id="stop" class="secondary">정지</button>
+  <label>속도 <select id="rate"><option value="0.8">0.8x</option><option value="0.9">0.9x</option><option value="1.0" selected>1.0x</option><option value="1.1">1.1x</option><option value="1.25">1.25x</option></select></label>
+  <label>반복 방식 <select id="repeatMode"><option value="enko">영어+한국어</option><option value="en">영어만</option></select></label>
+  <span id="voiceStatus">음성 시스템 확인 중...</span>
+  <div class="combo-row" id="comboRow" style="display:none;">
+    <label>음성 조합 <select id="comboSel"></select></label>
+  </div>
+  <div class="voice-row" id="voiceRow" style="display:none;">
+    <label>영어 음성 <select id="enVoice"><option value="">자동 선택</option></select></label>
+    <label>한국어 음성 <select id="koVoice"><option value="">자동 선택</option></select></label>
+    <label>반복 <select id="repeats"><option>3</option><option selected>5</option><option>7</option></select></label>
+  </div>
+  <div id="debugInfo"></div>
+  <div class="progress"><div id="globalBar" class="bar"></div></div>
+</div>
+<div id="sentences"></div>
+<section class="dlg" id="dialogue" hidden>
+  <div class="dlg-head"><span class="dlg-title">🎯 미니 챌린지 대화</span><button id="dlgPlay" class="secondary">▶ 대화 듣기</button></div>
+  <div class="dlg-key" id="dlgKey" hidden></div>
+  <div class="dlg-voices" id="dlgVoices"></div>
+  <div id="dlgLines"></div>
+</section>
+<footer>이번 주(12/14~12/19) 핵심 30문장 전체 포함 · 다시 배우기 Day 8~13</footer>
+<script>
+const SENTENCES = [{"tag": "Owen (📞) · 연결 대사", "en": "Jun! Where are you?", "ko": "준! 어디야?", "core": false, "speaker": "Owen"}, {"tag": "Yoo · ⭐ Day 9 · 기본 일상", "en": "I just got off the bus.", "ko": "방금 버스에서 내렸어요.", "core": true, "speaker": "Yoo"}, {"tag": "Yoo · 연결 대사", "en": "I'm in front of the lodge now.", "ko": "지금 산장 앞이야.", "core": false, "speaker": "Yoo"}, {"tag": "Owen (📞) · 연결 대사", "en": "Finally! Your plane landed at noon, right?", "ko": "드디어! 비행기 12시에 내렸잖아, 그렇지?", "core": false, "speaker": "Owen"}, {"tag": "Yoo · 연결 대사", "en": "Yes, but there's snow everywhere.", "ko": "응, 근데 온통 눈이야.", "core": false, "speaker": "Yoo"}, {"tag": "Yoo · ⭐ Day 9 · 기본 일상", "en": "Traffic is a nightmare today.", "ko": "오늘 교통이 정말 끔찍하네요.", "core": true, "speaker": "Yoo"}, {"tag": "Owen (📞) · 연결 대사", "en": "Welcome to Vermont in December! Go inside and get warm. I'll be there at four.", "ko": "12월의 버몬트에 온 걸 환영해! 들어가서 몸 좀 녹여. 4시까지 갈게.", "core": false, "speaker": "Owen"}, {"tag": "Martha · 연결 대사", "en": "Welcome to Maple Ridge Lodge! Come in, come in!", "ko": "메이플 리지 로지에 오신 걸 환영해요! 어서 들어오세요!", "core": false, "speaker": "Martha"}, {"tag": "Yoo · ⭐ Day 13 · 기본 일상", "en": "It's freezing cold outside today.", "ko": "오늘 밖이 진짜 춥네요.", "core": true, "speaker": "Yoo"}, {"tag": "Martha · 연결 대사", "en": "And more snow is coming tonight. What can I do for you?", "ko": "게다가 오늘 밤엔 눈이 더 온대요. 뭘 도와드릴까요?", "core": false, "speaker": "Martha"}, {"tag": "Yoo · ⭐ Day 12 · 상황별 회화 + 구동사", "en": "I'd like to check in, please.", "ko": "체크인하고 싶은데요.", "core": true, "speaker": "Yoo"}, {"tag": "Yoo · ⭐ Day 12 · 비즈니스 기본", "en": "I have a reservation under the name Yoo.", "ko": "유 이름으로 예약했습니다.", "core": true, "speaker": "Yoo"}, {"tag": "Martha · 연결 대사", "en": "Let me see... Yes, Mr. Yoo. One night, a king room with a mountain view.", "ko": "어디 보자… 네, 유 고객님. 1박, 산 전망 킹룸이시네요.", "core": false, "speaker": "Martha"}, {"tag": "Yoo · ⭐ Day 12 · 상황별 회화", "en": "Is breakfast included in the room rate?", "ko": "조식이 객실 요금에 포함되어 있나요?", "core": true, "speaker": "Yoo"}, {"tag": "Martha · 연결 대사", "en": "Of course! Breakfast is from seven to ten, right here by the fire. My blueberry pancakes are famous in this town.", "ko": "물론이죠! 조식은 7시부터 10시까지, 바로 여기 벽난로 옆에서 드세요. 제 블루베리 팬케이크가 이 동네에선 꽤 유명하답니다.", "core": false, "speaker": "Martha"}, {"tag": "Yoo · 연결 대사", "en": "Then I can't miss them!", "ko": "그럼 절대 놓치면 안 되겠네요!", "core": false, "speaker": "Yoo"}, {"tag": "Yoo · ⭐ Day 12 · 상황별 회화", "en": "Could I get a wake-up call at seven, please?", "ko": "7시에 모닝콜 부탁드려도 될까요?", "core": true, "speaker": "Yoo"}, {"tag": "Martha · 연결 대사", "en": "Seven o'clock. Got it.", "ko": "7시요. 알겠습니다.", "core": false, "speaker": "Martha"}, {"tag": "Yoo · ⭐ Day 13 · 기본 일상", "en": "I overslept this morning.", "ko": "오늘 아침에 늦잠 잤어요.", "core": true, "speaker": "Yoo"}, {"tag": "Yoo · 연결 대사", "en": "I almost missed my flight from Chicago!", "ko": "시카고에서 오는 비행기를 놓칠 뻔했어요!", "core": false, "speaker": "Yoo"}, {"tag": "Martha · 연결 대사", "en": "Oh, dear! Jet lag?", "ko": "어머나! 시차 때문에요?", "core": false, "speaker": "Martha"}, {"tag": "Yoo · ⭐ Day 13 · 기본 일상 + 관용구", "en": "I'm not a morning person.", "ko": "저는 아침형 인간이 아니에요.", "core": true, "speaker": "Yoo"}, {"tag": "Martha · 연결 대사", "en": "Then I'll call you twice — at seven and at seven-oh-five!", "ko": "그럼 두 번 전화드릴게요. 7시에 한 번, 7시 5분에 한 번!", "core": false, "speaker": "Martha"}, {"tag": "Owen · ⭐ Day 11 · 관계·소통 + 관용구", "en": "Long time no see!", "ko": "오랜만이야!", "core": true, "speaker": "Owen"}, {"tag": "Yoo · ⭐ Day 8 · 관계·소통 + 관용구", "en": "It's been ages since we last met.", "ko": "우리 마지막으로 만난 지 정말 오래됐네요.", "core": true, "speaker": "Yoo"}, {"tag": "Yoo · 연결 대사", "en": "Six years? Seven?", "ko": "6년? 7년?", "core": false, "speaker": "Yoo"}, {"tag": "Owen · 연결 대사", "en": "Six. My farewell party in Seoul — you sang karaoke for two hours!", "ko": "6년. 서울에서 한 내 송별회 때 — 너 노래방에서 두 시간 동안 노래했잖아!", "core": false, "speaker": "Owen"}, {"tag": "Yoo · 연결 대사", "en": "Don't remind me!", "ko": "그 얘긴 꺼내지도 마!", "core": false, "speaker": "Yoo"}, {"tag": "Yoo · ⭐ Day 11 · 관계·소통 + 구동사", "en": "What have you been up to lately?", "ko": "요즘 뭐 하고 지냈어?", "core": true, "speaker": "Yoo"}, {"tag": "Owen · 연결 대사", "en": "Well, I moved back to Vermont, got married, and... we had twins in August!", "ko": "음, 버몬트로 돌아와서 결혼했고… 8월에 쌍둥이가 태어났어!", "core": false, "speaker": "Owen"}, {"tag": "Yoo · 연결 대사", "en": "Twins? Congratulations!", "ko": "쌍둥이? 축하해!", "core": false, "speaker": "Yoo"}, {"tag": "Yoo · ⭐ Day 13 · 관계·소통 + 구동사", "en": "How have you been holding up?", "ko": "요즘 잘 버티고 있어요?", "core": true, "speaker": "Yoo"}, {"tag": "Owen · 연결 대사", "en": "Hanging in there. I haven't slept since August! Anyway, enough about me.", "ko": "그럭저럭 버티는 중이야. 8월 이후로 잠을 제대로 못 잤어! 아무튼 내 얘긴 그만하고.", "core": false, "speaker": "Owen"}, {"tag": "Owen · ⭐ Day 11 · 관계·소통", "en": "How's everything going with you?", "ko": "요즘 다 잘 되고 있어?", "core": true, "speaker": "Owen"}, {"tag": "Yoo · 연결 대사", "en": "Pretty good, thanks. Work is busy, but I love it. And my daughter turns ten next week.", "ko": "꽤 괜찮아, 고마워. 일은 바빠도 재밌어. 그리고 딸이 다음 주면 열 살이 돼.", "core": false, "speaker": "Yoo"}, {"tag": "Martha · 연결 대사", "en": "Owen Miller! I haven't seen you since the twins were born!", "ko": "오웬 밀러! 쌍둥이 태어나고 나서 처음 보네!", "core": false, "speaker": "Martha"}, {"tag": "Owen · 연결 대사", "en": "I know, Martha. Life is crazy these days.", "ko": "그러게요, 마사. 요즘 정신이 하나도 없어요.", "core": false, "speaker": "Owen"}, {"tag": "Martha · ⭐ Day 8 · 관계·소통 + 구동사", "en": "Let's catch up over coffee sometime.", "ko": "언제 커피 한잔하면서 그동안 얘기 좀 해요.", "core": true, "speaker": "Martha"}, {"tag": "Martha · 연결 대사", "en": "And bring the babies!", "ko": "아기들도 데려오고!", "core": false, "speaker": "Martha"}, {"tag": "Owen · 연결 대사", "en": "Okay, let's talk business. Here's our sales report for this year.", "ko": "자, 이제 일 얘기 하자. 이게 올해 판매 보고서야.", "core": false, "speaker": "Owen"}, {"tag": "Yoo · 연결 대사", "en": "Thanks. There are a lot of numbers here.", "ko": "고마워. 숫자가 많네.", "core": false, "speaker": "Yoo"}, {"tag": "Yoo · ⭐ Day 9 · 비즈니스 기본 + 구동사", "en": "Could you walk me through the report?", "ko": "그 보고서 좀 처음부터 차근차근 설명해 주실래요?", "core": true, "speaker": "Yoo"}, {"tag": "Owen · 연결 대사", "en": "Sure... Actually, Priya wrote this report. She should be here by now. Let me call her.", "ko": "물론이지… 아, 사실 이 보고서는 프리야가 썼어. 지금쯤 와 있어야 하는데. 전화해 볼게.", "core": false, "speaker": "Owen"}, {"tag": "Owen · 연결 대사", "en": "Hi, Priya. Um... what are you doing right now?", "ko": "안녕하세요, 프리야. 음… 지금 뭐 하고 있어요?", "core": false, "speaker": "Owen"}, {"tag": "Priya (📱) · ⭐ Day 11 · 기본 일상 + 구동사", "en": "I'm just chilling out at home.", "ko": "그냥 집에서 쉬고 있어.", "core": true, "speaker": "Priya"}, {"tag": "Priya (📱) · 연결 대사", "en": "Why? What's wrong?", "ko": "왜요? 무슨 일 있어요?", "core": false, "speaker": "Priya"}, {"tag": "Owen · 연결 대사", "en": "The meeting with Mr. Yoo! It's today, at four!", "ko": "유 매니저님이랑 미팅이요! 오늘 4시라고요!", "core": false, "speaker": "Owen"}, {"tag": "Priya (📱) · 연결 대사", "en": "Today?! I thought it was next Friday! I'm so sorry, Mr. Yoo!", "ko": "오늘이요?! 다음 주 금요일인 줄 알았어요! 정말 죄송해요, 유 매니저님!", "core": false, "speaker": "Priya"}, {"tag": "Yoo · 연결 대사", "en": "It's okay, Priya. Nice to meet you. Do you have the report with you?", "ko": "괜찮아요, 프리야. 만나서 반가워요. 지금 보고서 갖고 계세요?", "core": false, "speaker": "Yoo"}, {"tag": "Priya (📱) · 연결 대사", "en": "Yes, it's on my laptop! Okay... Page one is this year's sales. Your stores in Korea sold twelve thousand jackets. That's thirty percent more than last year!", "ko": "네, 노트북에 있어요! 자… 1페이지는 올해 판매 실적이에요. 한국 매장에서 재킷이 1만 2천 벌 팔렸어요. 작년보다 30퍼센트나 늘었어요!", "core": false, "speaker": "Priya"}, {"tag": "Yoo · 연결 대사", "en": "Wow, that's great news!", "ko": "와, 정말 좋은 소식이네요!", "core": false, "speaker": "Yoo"}, {"tag": "Priya (📱) · 연결 대사", "en": "And page two is next year's plan: a lighter jacket in three new colors.", "ko": "그리고 2페이지는 내년 계획이에요. 더 가벼운 재킷을 새로운 색상 세 가지로 낼 거예요.", "core": false, "speaker": "Priya"}, {"tag": "Yoo · 연결 대사", "en": "Perfect. That's very clear. Thank you, Priya.", "ko": "완벽해요. 아주 명확하네요. 고마워요, 프리야.", "core": false, "speaker": "Yoo"}, {"tag": "Owen · 연결 대사", "en": "Great. I think we covered everything.", "ko": "좋아요. 다 다룬 것 같네요.", "core": false, "speaker": "Owen"}, {"tag": "Owen · ⭐ Day 9 · 비즈니스 기본 + 구동사", "en": "Let's wrap up this meeting.", "ko": "이 회의 이쯤에서 마무리하시죠.", "core": true, "speaker": "Owen"}, {"tag": "Priya (📱) · 연결 대사", "en": "Okay! I'll email you the final numbers tonight, Owen.", "ko": "네! 최종 수치는 오늘 밤에 메일로 보낼게요, 오웬.", "core": false, "speaker": "Priya"}, {"tag": "Priya (📱) · ⭐ Day 9 · 비즈니스 기본 + 구동사", "en": "I'll touch base with you later.", "ko": "이따 다시 연락드릴게요.", "core": true, "speaker": "Priya"}, {"tag": "Owen · 연결 대사", "en": "Thanks, Priya. Now go back to chilling out!", "ko": "고마워요, 프리야. 이제 다시 가서 쉬어요!", "core": false, "speaker": "Owen"}, {"tag": "Martha · 연결 대사", "en": "Can I help you find anything, Mr. Yoo?", "ko": "찾으시는 거 있으면 도와드릴까요, 고객님?", "core": false, "speaker": "Martha"}, {"tag": "Yoo · ⭐ Day 10 · 상황별 회화 + 구동사", "en": "I'm just looking around, thanks.", "ko": "그냥 둘러보는 중이에요, 감사합니다.", "core": true, "speaker": "Yoo"}, {"tag": "Yoo · 연결 대사", "en": "This is perfect for my daughter's birthday.", "ko": "이거 딸 생일 선물로 딱이네요.", "core": false, "speaker": "Yoo"}, {"tag": "Yoo · ⭐ Day 10 · 기본 일상", "en": "How much does this cost?", "ko": "이거 얼마예요?", "core": true, "speaker": "Yoo"}, {"tag": "Martha · 연결 대사", "en": "That one is twenty-five dollars. My mother knitted it by hand.", "ko": "그건 25달러예요. 저희 어머니가 손으로 직접 뜨신 거예요.", "core": false, "speaker": "Martha"}, {"tag": "Owen · 연결 대사", "en": "Only twenty-five dollars?", "ko": "25달러밖에 안 한다고?", "core": false, "speaker": "Owen"}, {"tag": "Owen · ⭐ Day 10 · 상황별 회화 + 관용구", "en": "This is a steal at that price!", "ko": "이 가격이면 거저나 다름없어요!", "core": true, "speaker": "Owen"}, {"tag": "Yoo · 연결 대사", "en": "You're right. I'll take it.", "ko": "그러게. 이걸로 할게요.", "core": false, "speaker": "Yoo"}, {"tag": "Yoo · ⭐ Day 10 · 상황별 회화", "en": "Do you take credit cards?", "ko": "신용카드 받으세요?", "core": true, "speaker": "Yoo"}, {"tag": "Martha · 연결 대사", "en": "We do! And how about this rocking chair? My husband made it. I can ship it to Seoul!", "ko": "그럼요! 그리고 이 흔들의자는 어떠세요? 제 남편이 직접 만들었어요. 서울까지 배송해 드릴 수 있어요!", "core": false, "speaker": "Martha"}, {"tag": "Yoo · 연결 대사", "en": "It's beautiful... but it's eight hundred dollars.", "ko": "정말 멋지네요… 근데 800달러네요.", "core": false, "speaker": "Yoo"}, {"tag": "Yoo · ⭐ Day 10 · 기본 일상 + 구동사", "en": "Let me think it over.", "ko": "좀 더 생각해 볼게요.", "core": true, "speaker": "Yoo"}, {"tag": "Owen · 연결 대사", "en": "That means no.", "ko": "그건 안 산다는 뜻이죠.", "core": false, "speaker": "Owen"}, {"tag": "Martha · 연결 대사", "en": "I heard that, Owen Miller!", "ko": "다 들었다, 오웬 밀러!", "core": false, "speaker": "Martha"}, {"tag": "Martha · 연결 대사", "en": "Here you go. My grandmother's chicken pot pie.", "ko": "자, 드세요. 우리 할머니 레시피로 만든 치킨 팟파이예요.", "core": false, "speaker": "Martha"}, {"tag": "Yoo · ⭐ Day 8 · 상황별 회화 + 관용구", "en": "This dish is to die for!", "ko": "이 음식 정말 끝내줘요!", "core": true, "speaker": "Yoo"}, {"tag": "Martha · 연결 대사", "en": "Thank you! It's the most popular dish in town.", "ko": "고마워요! 이 동네에서 제일 인기 있는 메뉴랍니다.", "core": false, "speaker": "Martha"}, {"tag": "Yoo · ⭐ Day 8 · 상황별 회화", "en": "Could I get a refill, please?", "ko": "리필 좀 해주실 수 있나요?", "core": true, "speaker": "Yoo"}, {"tag": "Yoo · 연결 대사", "en": "Your coffee is great, too.", "ko": "커피도 정말 맛있네요.", "core": false, "speaker": "Yoo"}, {"tag": "Yoo · 연결 대사", "en": "So, Owen, any plans for the weekend?", "ko": "그래서 오웬, 주말에 무슨 계획 있어?", "core": false, "speaker": "Yoo"}, {"tag": "Owen · 연결 대사", "en": "Believe it or not, my in-laws are taking the twins for two days.", "ko": "믿기 힘들겠지만, 장인어른 장모님이 이틀 동안 쌍둥이를 봐 주시기로 했어.", "core": false, "speaker": "Owen"}, {"tag": "Owen · ⭐ Day 11 · 기본 일상", "en": "I'm just taking it easy this weekend.", "ko": "이번 주말은 그냥 쉬엄쉬엄 보낼 거야.", "core": true, "speaker": "Owen"}, {"tag": "Owen · 연결 대사", "en": "What about you? When's your flight?", "ko": "넌? 비행기 몇 시야?", "core": false, "speaker": "Owen"}, {"tag": "Yoo · 연결 대사", "en": "Tomorrow at two. Oh! That reminds me.", "ko": "내일 2시. 아! 그러고 보니.", "core": false, "speaker": "Yoo"}, {"tag": "Yoo · ⭐ Day 12 · 비즈니스 기본 + 구동사", "en": "I need to print out my boarding pass.", "ko": "탑승권을 출력해야 해요.", "core": true, "speaker": "Yoo"}, {"tag": "Martha · 연결 대사", "en": "There's a printer behind the front desk. Just email it to me, and I'll print it for you.", "ko": "프런트 뒤에 프린터가 있어요. 저한테 이메일로 보내 주시면 출력해 드릴게요.", "core": false, "speaker": "Martha"}, {"tag": "Yoo · 연결 대사", "en": "Thank you, Martha.", "ko": "고마워요, 마사.", "core": false, "speaker": "Yoo"}, {"tag": "Yoo · ⭐ Day 8 · 상황별 회화", "en": "I'd like the check, please.", "ko": "계산서 좀 부탁드립니다.", "core": true, "speaker": "Yoo"}, {"tag": "Martha · 연결 대사", "en": "Oh, there's no check, honey. Owen already paid for everything.", "ko": "어머, 계산서는 없어요. 오웬이 벌써 다 계산했는걸요.", "core": false, "speaker": "Martha"}, {"tag": "Yoo · 연결 대사", "en": "Owen! When did you do that?", "ko": "오웬! 언제 그랬어?", "core": false, "speaker": "Yoo"}, {"tag": "Owen · 연결 대사", "en": "While you were 'thinking over' that rocking chair!", "ko": "네가 흔들의자를 '좀 더 생각해 보는' 동안에!", "core": false, "speaker": "Owen"}, {"tag": "Owen · 연결 대사", "en": "It was so good to see you, Jun. Have a safe flight tomorrow.", "ko": "정말 반가웠어, 준. 내일 조심히 들어가.", "core": false, "speaker": "Owen"}, {"tag": "Yoo · 연결 대사", "en": "You too, Owen. Say hi to your wife and the twins.", "ko": "나도 반가웠어, 오웬. 아내랑 쌍둥이한테 안부 전해 줘.", "core": false, "speaker": "Yoo"}, {"tag": "Yoo · ⭐ Day 13 · 관계·소통 + 관용구", "en": "Let's keep in touch.", "ko": "계속 연락하고 지내요.", "core": true, "speaker": "Yoo"}, {"tag": "Owen · 연결 대사", "en": "Definitely. Next time, I'll visit Seoul... with the twins!", "ko": "당연하지. 다음엔 내가 서울에 갈게… 쌍둥이 데리고!", "core": false, "speaker": "Owen"}, {"tag": "Yoo · 연결 대사", "en": "Then I'll book the karaoke room!", "ko": "그럼 내가 노래방 예약해 둘게!", "core": false, "speaker": "Yoo"}, {"tag": "Martha · 연결 대사", "en": "Good night, Mr. Yoo. See you at seven... and at seven-oh-five!", "ko": "안녕히 주무세요, 고객님. 7시에 봬요… 7시 5분에도요!", "core": false, "speaker": "Martha"}];
+const VOICE_COMBOS = [
+  {id: "FF", label: "Aria 여 + SoonBok 여"}
+];
+const FILE_DATE = (location.pathname.match(/(\d{4}-\d{2}-\d{2})_player(?:\.html)?$/) || [])[1] || null;
+const STORAGE_COMBO = "english1500_combo";
+const STORAGE_EN = "english1500_voice_en", STORAGE_KO = "english1500_voice_ko";
+const STORAGE_REPEAT = "english1500_repeat_mode";
+const MP3_REPEATS = 5;
+let mode = "checking", currentCombo = null, mp3Players = [], currentAudio = null, playing = false, currentCardIdx = -1;
+let repeatMode = "enko", enOnlyMp3 = false, enPlayers = [], DIALOGUE = null, dlgPlayers = [];
+let playToken = 0, audioPaused = false, pauseWaiters = [], clipResolve = null, activeKind = null;
+const synth = window.speechSynthesis;
+let voices = [], voiceEN = null, voiceKO = null, queue = [], qIdx = 0, voicesReady = false, pollTimer = null;
+const wakeBtn = document.getElementById("wakeBtn"), playAllBtn = document.getElementById("playAll"), pauseBtn = document.getElementById("pause");
+const statusEl = document.getElementById("voiceStatus"), debugEl = document.getElementById("debugInfo");
+const modeBadge = document.getElementById("modeBadge"), ttsHint = document.getElementById("ttsHint");
+const voiceRow = document.getElementById("voiceRow"), comboRow = document.getElementById("comboRow");
+const repeatSel = document.getElementById("repeatMode");
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+function setStatus(t, lvl) { statusEl.textContent = t; statusEl.classList.remove("ok","warn","err"); if (lvl) statusEl.classList.add(lvl); }
+function setActiveCard(idx) { currentCardIdx = idx; document.querySelectorAll(".card").forEach((el,i) => { el.classList.toggle("active", i===idx); const b = el.querySelector(".play-one"); if (b) b.classList.toggle("playing", i===idx); }); }
+function setActiveLine(j) { document.querySelectorAll(".dlg-line").forEach((el,k) => el.classList.toggle("active", k===j)); }
+function updateProgress(pct) { document.getElementById("globalBar").style.width = pct + "%"; }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function curRate() { return parseFloat(document.getElementById("rate").value) || 1; }
+function pad2(idx) { return String(idx+1).padStart(2,"0"); }
+function mp3Url(comboId, idx) { return "../audio/" + FILE_DATE + "/" + pad2(idx) + ".mp3"; }
+function enUrl(idx) { return "../audio/" + FILE_DATE + "/en/" + pad2(idx) + ".mp3"; }
+async function headOk(url) {
+  try {
+    const ctrl = new AbortController(); const tid = setTimeout(() => ctrl.abort(), 5000);
+    const r = await fetch(url, {method:"HEAD", cache:"no-store", signal: ctrl.signal});
+    clearTimeout(tid); return r.ok;
+  } catch(e) { return false; }
+}
+async function checkMp3Mode() {
+  if (!FILE_DATE) { debugEl.textContent = "진단: 날짜 추출 실패"; return false; }
+  setStatus("mp3 파일 확인 중...");
+  try {
+    const ctrl = new AbortController(); const tid = setTimeout(() => ctrl.abort(), 5000);
+    const r = await fetch(mp3Url("FF", 0), {method:"HEAD", cache:"no-store", signal: ctrl.signal});
+    clearTimeout(tid);
+    debugEl.textContent = "진단: mp3 HEAD = " + r.status;
+    return r.ok;
+  } catch(e) { debugEl.textContent = "진단: fetch 실패 (" + e.name + ": " + e.message + ")"; return false; }
+}
+
+// ── 재생 제어: 새 재생을 시작하면 playToken이 바뀌고, 이전 재생 루프는 스스로 멈춘다 ──
+function haltOutputs() {
+  if (clipResolve) { const r = clipResolve; clipResolve = null; r(false); }
+  if (currentAudio) { try { currentAudio.pause(); currentAudio.currentTime = 0; } catch(e) {} }
+  if (synth) { try { synth.cancel(); } catch(e) {} }
+}
+function releasePause() { const w = pauseWaiters; pauseWaiters = []; w.forEach(r => r()); }
+function beginPlayback(kind) {
+  haltOutputs();
+  playToken++; audioPaused = false; releasePause();
+  playing = true; activeKind = kind; pauseBtn.textContent = "일시정지";
+  return playToken;
+}
+function endPlayback(token, full) {
+  if (token !== playToken) return;
+  playing = false; activeKind = null; setActiveCard(-1); setActiveLine(-1);
+  if (full) updateProgress(100);
+}
+function stopAll() {
+  haltOutputs();
+  playToken++; audioPaused = false; releasePause();
+  playing = false; activeKind = null; qIdx = queue.length;
+  setActiveCard(-1); setActiveLine(-1); updateProgress(0); pauseBtn.textContent = "일시정지";
+}
+async function gate(token) {
+  while (audioPaused && token === playToken) await new Promise(r => pauseWaiters.push(r));
+  return token === playToken;
+}
+async function waitMs(ms, token) {
+  let left = ms;
+  while (left > 0) {
+    if (!(await gate(token))) return false;
+    const step = Math.min(100, left); await sleep(step); left -= step;
+  }
+  return token === playToken;
+}
+function playClip(audio, token) {
+  return new Promise(res => {
+    if (!audio || token !== playToken) return res(false);
+    let settled = false;
+    const done = ok => { if (settled) return; settled = true; if (clipResolve === done) clipResolve = null; res(ok); };
+    clipResolve = done; currentAudio = audio;
+    audio.onended = () => done(true);
+    audio.onerror = () => done(false);
+    try { audio.currentTime = 0; } catch(e) {}
+    audio.playbackRate = curRate();
+    const p = audio.play();
+    if (p && p.catch) p.catch(e => { if (audioPaused && e && e.name === "AbortError") return; done(false); });
+  });
+}
+function toggleAudioPause() {
+  if (!playing) return;
+  if (!audioPaused) {
+    audioPaused = true;
+    if (currentAudio && !currentAudio.paused) currentAudio.pause();
+    pauseBtn.textContent = "재개";
+  } else {
+    audioPaused = false;
+    if (clipResolve && currentAudio && currentAudio.paused) {
+      const p = currentAudio.play(); if (p && p.catch) p.catch(() => { if (clipResolve) clipResolve(false); });
+    }
+    releasePause();
+    pauseBtn.textContent = "일시정지";
+  }
+}
+
+// ── mp3 모드 ──
+function rebuildMp3Players() {
+  if (currentAudio) { try { currentAudio.pause(); currentAudio.currentTime = 0; } catch(e) {} }
+  mp3Players = SENTENCES.map((_,i) => { const a = new Audio(mp3Url(currentCombo, i)); a.preload = "metadata"; return a; });
+  enPlayers = enOnlyMp3 ? SENTENCES.map((_,i) => { const a = new Audio(enUrl(i)); a.preload = "none"; return a; }) : [];
+}
+function setupMp3Mode() {
+  mode = "mp3";
+  // combo 드롭다운 채우기
+  const sel = document.getElementById("comboSel"); sel.innerHTML = "";
+  VOICE_COMBOS.forEach(c => { const o = document.createElement("option"); o.value = c.id; o.textContent = c.label; sel.appendChild(o); });
+  const saved = lsGet(STORAGE_COMBO);
+  currentCombo = (saved && VOICE_COMBOS.find(c => c.id === saved)) ? saved : "FF";
+  sel.value = currentCombo;
+  sel.addEventListener("change", e => {
+    currentCombo = e.target.value;
+    lsSet(STORAGE_COMBO, currentCombo);
+    stopAll(); rebuildMp3Players();
+    const c = VOICE_COMBOS.find(x => x.id === currentCombo);
+    setStatus("Edge Neural · " + (c ? c.label : currentCombo), "ok");
+  });
+  rebuildMp3Players();
+  modeBadge.className = "mp3"; modeBadge.textContent = "고품질 음성";
+  const c = VOICE_COMBOS.find(x => x.id === currentCombo);
+  setStatus("Edge Neural · " + (c ? c.label : currentCombo), "ok");
+  comboRow.style.display = "flex"; voiceRow.style.display = "none";
+  wakeBtn.classList.remove("show"); ttsHint.style.display = "none";
+  playAllBtn.disabled = false;
+  debugEl.textContent = "진단: MP3 모드 · audio/" + FILE_DATE + "/ · 영어만 음성 " + (enOnlyMp3 ? "있음" : "준비 중");
+}
+// 영어만: 영어 1회짜리 mp3를 MP3_REPEATS번, 사이에 따라 말할 틈(문장 길이만큼, 1~2.5초)을 두고 재생
+function enGapMs(a) {
+  const d = (a && isFinite(a.duration) && a.duration > 0) ? a.duration : 2;
+  return Math.round(Math.min(2500, Math.max(1000, d * 1000 / curRate())));
+}
+async function playSentenceAudio(i, token) {
+  if (repeatMode === "en" && enOnlyMp3 && enPlayers[i]) {
+    for (let r = 0; r < MP3_REPEATS; r++) {
+      if (!(await gate(token))) return false;
+      const ok = await playClip(enPlayers[i], token);
+      if (token !== playToken) return false;
+      if (!ok) break;
+      if (r < MP3_REPEATS-1 && !(await waitMs(enGapMs(enPlayers[i]), token))) return false;
+    }
+    return token === playToken;
+  }
+  if (!(await gate(token))) return false;
+  await playClip(mp3Players[i], token);
+  return token === playToken;
+}
+async function playDialogueLines(from, to, token, onLine) {
+  for (let j = from; j <= to; j++) {
+    if (!(await gate(token))) return false;
+    setActiveLine(j);
+    await playClip(dlgPlayers[j], token);
+    if (token !== playToken) return false;
+    if (onLine) onLine(j);
+    if (j < to && !(await waitMs(500, token))) return false;
+  }
+  setActiveLine(-1);
+  return true;
+}
+async function playAllAudio() {
+  const token = beginPlayback("audio");
+  const nDlg = dlgPlayers.length, total = SENTENCES.length + nDlg;
+  updateProgress(0);
+  for (let i = 0; i < SENTENCES.length; i++) {
+    setActiveCard(i);
+    if (!(await playSentenceAudio(i, token))) return;
+    updateProgress(((i+1)/total)*100);
+    if (i < SENTENCES.length-1 && !(await waitMs(700, token))) return;
+  }
+  setActiveCard(-1);
+  if (nDlg) {
+    if (!(await waitMs(1200, token))) return;
+    if (!(await playDialogueLines(0, nDlg-1, token, j => updateProgress(((SENTENCES.length+j+1)/total)*100)))) return;
+  }
+  endPlayback(token, true);
+}
+async function playOneAudio(i) {
+  const token = beginPlayback("audio");
+  setActiveCard(i);
+  await playSentenceAudio(i, token);
+  endPlayback(token, false);
+}
+async function playDialogue(from, to) {
+  if (!dlgPlayers.length) return;
+  const token = beginPlayback("audio");
+  setActiveCard(-1); updateProgress(0);
+  const n = to - from + 1;
+  await playDialogueLines(from, to, token, j => updateProgress(((j-from+1)/n)*100));
+  endPlayback(token, false);
+}
+
+// ── OS 음성(폴백) 모드 ──
+function setupTtsMode() {
+  mode = "tts"; modeBadge.className = "tts"; modeBadge.textContent = "OS 음성 (폴백)";
+  ttsHint.style.display = "block"; voiceRow.style.display = "flex"; comboRow.style.display = "none";
+  if (!synth) { setStatus("이 브라우저는 음성 합성을 지원하지 않습니다", "err"); return; }
+  setStatus("음성 로딩 중..."); startTtsLoad();
+}
+function setDebugTts() {
+  const en = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en")).length;
+  const ko = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("ko")).length;
+  debugEl.textContent = "진단: TTS 폴백 · 전체 " + voices.length + "개 · 영어 " + en + "개 · 한국어 " + ko + "개";
+}
+function autoPick(lang, prefer) {
+  const c = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(lang.toLowerCase()));
+  if (!c.length) return null;
+  for (const p of prefer) { const m = c.find(v => v.name.toLowerCase().includes(p.toLowerCase())); if (m) return m; }
+  return c.find(v => v.name.toLowerCase().includes("microsoft")) || c.find(v => v.name.toLowerCase().includes("google")) || c[0];
+}
+function populateVoiceSelect(id, langPrefix, key) {
+  const sel = document.getElementById(id), cur = sel.value;
+  sel.innerHTML = '<option value="">자동 선택</option>';
+  const cands = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(langPrefix.toLowerCase())).sort((a,b) => a.name.localeCompare(b.name));
+  cands.forEach(v => { const o = document.createElement("option"); o.value = v.name; o.textContent = v.name + " (" + v.lang + ")"; sel.appendChild(o); });
+  const saved = lsGet(key);
+  if (saved && cands.find(v => v.name === saved)) sel.value = saved;
+  else if (cur) sel.value = cur;
+}
+function updateActiveVoices() {
+  const en = document.getElementById("enVoice").value, ko = document.getElementById("koVoice").value;
+  voiceEN = en ? voices.find(v => v.name === en) : autoPick("en", ["aria","jenny","samantha","natural","neural"]);
+  voiceKO = ko ? voices.find(v => v.name === ko) : autoPick("ko", ["yuna","sora","sunhi","heami(natural)","natural","neural","heami"]);
+  if (voiceEN && voiceKO) setStatus("EN: " + voiceEN.name.split(" - ")[0] + " · KO: " + voiceKO.name.split(" - ")[0], "ok");
+  else if (voiceEN) setStatus("한국어 없음. 영어만. (" + voiceEN.name + ")", "warn");
+  else if (voiceKO) setStatus("영어 없음. (" + voiceKO.name + ")", "warn");
+  else setStatus("음성 없음", "err");
+}
+function tryLoadVoices() {
+  voices = synth.getVoices(); setDebugTts();
+  if (!voices.length) return false;
+  voicesReady = true;
+  populateVoiceSelect("enVoice","en",STORAGE_EN); populateVoiceSelect("koVoice","ko",STORAGE_KO);
+  updateActiveVoices(); playAllBtn.disabled = false; wakeBtn.classList.remove("show");
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  return true;
+}
+function startTtsLoad() {
+  if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = tryLoadVoices;
+  if (!tryLoadVoices()) {
+    let polls = 0;
+    pollTimer = setInterval(() => {
+      polls++;
+      if (tryLoadVoices() || polls > 30) {
+        clearInterval(pollTimer); pollTimer = null;
+        if (!voicesReady) { setStatus("음성 로딩 대기. 노란 버튼 누르세요.", "warn"); wakeBtn.classList.add("show"); }
+      }
+    }, 100);
+  }
+}
+wakeBtn.addEventListener("click", () => {
+  if (!synth) return;
+  setStatus("활성화 중...", "warn");
+  try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; u.rate = 10; synth.speak(u); } catch(e) {}
+  let polls = 0;
+  const t = setInterval(() => {
+    polls++;
+    if (tryLoadVoices() || polls > 30) {
+      clearInterval(t);
+      if (!voicesReady) setStatus("활성화 실패. iOS에서 한국어 음성 다운로드.", "err");
+    }
+  }, 100);
+});
+function speakOne(text, voice, lang, rate) {
+  return new Promise(res => { const u = new SpeechSynthesisUtterance(text); if (voice) u.voice = voice; u.lang = lang; u.rate = rate; u.pitch = 1.0; u.onend = () => res(); u.onerror = () => res(); synth.speak(u); });
+}
+function buildQueueForSentence(idx, repeats) {
+  const s = SENTENCES[idx]; const ops = [];
+  for (let r = 0; r < repeats; r++) {
+    if (repeatMode === "en") {
+      if (voiceEN) ops.push({type:"speak", text:s.en, voice:voiceEN, lang:"en-US"});
+      if (r < repeats-1) ops.push({type:"wait", ms:1500});
+      continue;
+    }
+    if (voiceEN) { ops.push({type:"speak", text:s.en, voice:voiceEN, lang:"en-US"}); ops.push({type:"wait", ms:280}); }
+    if (voiceKO) ops.push({type:"speak", text:s.ko, voice:voiceKO, lang:"ko-KR"});
+    if (r < repeats-1) ops.push({type:"wait", ms:550});
+  }
+  return ops;
+}
+async function runQueueTts(token) {
+  while (qIdx < queue.length && token === playToken) {
+    const op = queue[qIdx];
+    if (op.cardIdx !== undefined && op.cardIdx !== currentCardIdx) setActiveCard(op.cardIdx);
+    if (op.type === "speak") await speakOne(op.text, op.voice, op.lang, curRate());
+    else if (op.type === "wait") await sleep(op.ms);
+    if (token !== playToken) return false;
+    qIdx++; updateProgress((qIdx/queue.length)*100);
+  }
+  return token === playToken;
+}
+
+// ── 반복 방식 (영어+한국어 / 영어만) ──
+function repeatCount() { return mode === "tts" ? (parseInt(document.getElementById("repeats").value, 10) || 5) : MP3_REPEATS; }
+function updateRepeatLabels() {
+  const n = repeatCount();
+  const label = repeatMode === "en" ? "이 문장만 영어 " + n + "번" : "이 문장만 " + n + "쌍";
+  document.querySelectorAll(".play-one").forEach(b => { b.textContent = label; });
+}
+function applyRepeatAvailability() {
+  const enOpt = repeatSel.querySelector('option[value="en"]');
+  const unavailable = mode === "mp3" && !enOnlyMp3;
+  enOpt.disabled = unavailable;
+  enOpt.textContent = unavailable ? "영어만 (음성 준비 중)" : "영어만";
+  repeatMode = (lsGet(STORAGE_REPEAT) === "en" && !unavailable) ? "en" : "enko";
+  repeatSel.value = repeatMode;
+  updateRepeatLabels();
+}
+repeatSel.addEventListener("change", () => {
+  repeatMode = repeatSel.value === "en" ? "en" : "enko";
+  lsSet(STORAGE_REPEAT, repeatMode);
+  stopAll(); updateRepeatLabels();
+});
+document.getElementById("repeats").addEventListener("change", updateRepeatLabels);
+document.getElementById("rate").addEventListener("change", () => { if (currentAudio && !currentAudio.paused) currentAudio.playbackRate = curRate(); });
+
+// ── 미니 챌린지 대화 (audio/{날짜}/dialogue.json, 화자별 목소리) ──
+async function loadDialogue() {
+  if (!FILE_DATE || !window.fetch) return;
+  try {
+    const r = await fetch("../audio/" + FILE_DATE + "/dialogue.json", {cache:"no-cache"});
+    if (!r.ok) return;
+    const d = await r.json();
+    if (!d || !Array.isArray(d.lines) || !d.lines.length) return;
+    DIALOGUE = d; renderDialogue();
+  } catch(e) {}
+}
+function renderDialogue() {
+  const speakers = Array.isArray(DIALOGUE.speakers) ? DIALOGUE.speakers : [];
+  const order = speakers.map(s => s.name);
+  DIALOGUE.lines.forEach(l => { if (order.indexOf(l.speaker) < 0) order.push(l.speaker); });
+  const chip = name => { const b = document.createElement("span"); b.className = "spk spk-" + Math.min(Math.max(order.indexOf(name), 0), 2); b.textContent = name; return b; };
+  const keyEl = document.getElementById("dlgKey");
+  if (DIALOGUE.key) { keyEl.textContent = "핵심 문장 · " + DIALOGUE.key; keyEl.hidden = false; }
+  const voicesEl = document.getElementById("dlgVoices"); voicesEl.innerHTML = "";
+  speakers.forEach(s => {
+    const item = document.createElement("span"); item.className = "dlg-voice";
+    item.appendChild(chip(s.name)); item.appendChild(document.createTextNode(s.label || s.voice || ""));
+    voicesEl.appendChild(item);
+  });
+  const tip = document.createElement("span"); tip.textContent = "· 줄을 누르면 그 줄만 재생"; voicesEl.appendChild(tip);
+  const box = document.getElementById("dlgLines"); box.innerHTML = "";
+  dlgPlayers = DIALOGUE.lines.map((l, j) => {
+    const row = document.createElement("div"); row.className = "dlg-line"; row.setAttribute("role", "button"); row.tabIndex = 0;
+    const t = document.createElement("span"); t.className = "dlg-en"; t.textContent = l.en;
+    row.appendChild(chip(l.speaker)); row.appendChild(t);
+    row.addEventListener("click", () => playDialogue(j, j));
+    row.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); playDialogue(j, j); } });
+    box.appendChild(row);
+    const a = new Audio("../audio/" + FILE_DATE + "/" + l.file); a.preload = "none"; return a;
+  });
+  document.getElementById("dialogue").hidden = false;
+}
+document.getElementById("dlgPlay").addEventListener("click", () => { if (dlgPlayers.length) playDialogue(0, dlgPlayers.length-1); });
+
+// ── 버튼 ──
+playAllBtn.addEventListener("click", async () => {
+  if (mode === "mp3") { playAllAudio(); return; }
+  if (mode !== "tts") return;
+  if (!voicesReady) { wakeBtn.click(); return; }
+  const repeats = repeatCount();
+  const token = beginPlayback("tts");
+  queue = [];
+  for (let i = 0; i < SENTENCES.length; i++) {
+    const ops = buildQueueForSentence(i, repeats).map(op => Object.assign({}, op, {cardIdx:i}));
+    queue.push(...ops);
+    if (i < SENTENCES.length-1) queue.push({type:"wait", ms:1300, cardIdx:i});
+  }
+  qIdx = 0;
+  if (!(await runQueueTts(token))) return;
+  if (dlgPlayers.length) {
+    activeKind = "audio"; setActiveCard(-1);
+    if (!(await waitMs(1200, token))) return;
+    if (!(await playDialogueLines(0, dlgPlayers.length-1, token))) return;
+  }
+  endPlayback(token, true);
+});
+pauseBtn.addEventListener("click", () => {
+  if (activeKind === "audio") { toggleAudioPause(); return; }
+  if (!synth) return;
+  if (synth.speaking && !synth.paused) { synth.pause(); pauseBtn.textContent = "재개"; }
+  else if (synth.paused) { synth.resume(); pauseBtn.textContent = "일시정지"; }
+});
+document.getElementById("stop").addEventListener("click", stopAll);
+function render() {
+  const root = document.getElementById("sentences"); root.innerHTML = "";
+  SENTENCES.forEach((s,i) => {
+    const div = document.createElement("div"); div.className = "card";
+    div.innerHTML = '<div class="card-head"><span class="num">' + (i+1) + '.</span><span class="tag">' + s.tag + '</span></div><div class="en">"' + s.en + '"</div><div class="ko">' + s.ko + '</div><button class="play-one" data-i="' + i + '">이 문장만 5쌍</button>';
+    root.appendChild(div);
+  });
+  document.querySelectorAll(".play-one").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const i = parseInt(btn.dataset.i, 10);
+      if (mode === "mp3") { playOneAudio(i); return; }
+      if (mode !== "tts") return;
+      if (!voicesReady) { wakeBtn.click(); return; }
+      const token = beginPlayback("tts");
+      queue = buildQueueForSentence(i, repeatCount()).map(op => Object.assign({}, op, {cardIdx:i}));
+      qIdx = 0; setActiveCard(i);
+      await runQueueTts(token);
+      endPlayback(token, false);
+    });
+  });
+}
+document.getElementById("enVoice").addEventListener("change", e => { if (e.target.value) lsSet(STORAGE_EN, e.target.value); else lsDel(STORAGE_EN); updateActiveVoices(); });
+document.getElementById("koVoice").addEventListener("change", e => { if (e.target.value) lsSet(STORAGE_KO, e.target.value); else lsDel(STORAGE_KO); updateActiveVoices(); });
+render();
+applyRepeatAvailability();
+(async () => {
+  const ok = await checkMp3Mode();
+  if (ok) { enOnlyMp3 = await headOk(enUrl(0)); setupMp3Mode(); } else setupTtsMode();
+  applyRepeatAvailability();
+})();
+loadDialogue();
+</script>
+<!-- prev-nav:start -->
+<script>
+// 이전 회차 버튼: index.html의 회차 목록에서 이 페이지보다 앞선 가장 가까운 날짜를 찾아 연결한다.
+(function () {
+  var nav = document.getElementById("prevNav"), btn = document.getElementById("prevNavBtn");
+  if (!nav || !btn) return;
+  var m = location.pathname.match(/(\d{4}-\d{2}-\d{2})_player(?:\.html)?$/);
+  if (!m) { var h1 = document.querySelector("h1"); m = h1 && h1.textContent.match(/(\d{4}-\d{2}-\d{2})/); }
+  var cur = m && m[1];
+  if (!cur || !window.fetch || !window.DOMParser) { nav.remove(); return; }
+  var ctrl = window.AbortController ? new AbortController() : null;
+  if (ctrl) setTimeout(function () { ctrl.abort(); }, 8000);
+  fetch("index.html", ctrl ? { signal: ctrl.signal } : {})
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+    .then(function (html) {
+      var doc = new DOMParser().parseFromString(html, "text/html"), best = null;
+      Array.prototype.forEach.call(doc.querySelectorAll('a[href$="_player.html"]'), function (a) {
+        var href = a.getAttribute("href") || "";
+        var d = (href.match(/(?:^|\/)(\d{4}-\d{2}-\d{2})_player\.html$/) || [])[1];
+        if (!d || d >= cur || (best && d <= best.date)) return;
+        var card = a.closest ? a.closest(".day-card") : null;
+        var num = card && card.querySelector(".day-num"), when = card && card.querySelector(".day-date");
+        best = { date: d, href: href, day: num ? num.textContent.trim() : "", when: when ? when.textContent.trim() : d };
+      });
+      btn.textContent = "";
+      if (!best) { btn.textContent = "◀ 이전 회차 없음 (첫 회차)"; return; }
+      btn.href = best.href;
+      btn.removeAttribute("aria-disabled");
+      btn.appendChild(document.createTextNode("◀ 이전 회차" + (best.day ? " · " + best.day : "")));
+      var sp = document.createElement("span");
+      sp.className = "prev-nav-date";
+      sp.textContent = best.when.replace(/^\d{4}-/, "");
+      btn.appendChild(sp);
+    })
+    .catch(function () { nav.remove(); });
+})();
+</script>
+<!-- prev-nav:end -->
+</body>
+</html>

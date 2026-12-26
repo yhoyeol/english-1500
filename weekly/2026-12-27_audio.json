@@ -1,0 +1,724 @@
+{
+  "date": "2026-12-27",
+  "day": "weekly-review",
+  "rate": "-5%",
+  "repeats": 5,
+  "voiceEN": "en-US-AriaNeural",
+  "voiceKO": "ko-KR-InJoonNeural",
+  "sentences": [
+    {
+      "tag": "Tess · 연결 대사",
+      "en": "Oh, no. Look at this kitchen.",
+      "ko": "아, 이런. 부엌 꼴 좀 봐.",
+      "core": false,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Tess · ⭐ Day 19 · 기본 일상 + 구동사",
+      "en": "The dishes are piling up in the sink.",
+      "ko": "싱크대에 설거지가 잔뜩 쌓이고 있어.",
+      "core": true,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "Sorry, Tess. Those are mine. I'll wash them later.",
+      "ko": "미안, 테스. 그거 내 거야. 이따 씻을게.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Tess · 연결 대사",
+      "en": "Later is too late! My dinner party is tonight at seven.",
+      "ko": "이따 하면 늦어! 오늘 저녁 7시에 내 저녁 파티잖아.",
+      "core": false,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Tess · ⭐ Day 19 · 기본 일상 + 구동사",
+      "en": "I need to tidy up before my guests arrive.",
+      "ko": "손님 오기 전에 정리 좀 해야 해.",
+      "core": true,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Tess · 연결 대사",
+      "en": "Wait, that cough sounds bad. Are you okay?",
+      "ko": "잠깐, 기침 소리가 심상치 않은데. 괜찮아?",
+      "core": false,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "Not really. My throat hurts, and my head feels heavy.",
+      "ko": "별로. 목도 아프고 머리도 무거워.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Yerin · ⭐ Day 18 · 상황별 회화 + 구동사",
+      "en": "I'm coming down with a cold.",
+      "ko": "감기 기운이 좀 있는 것 같아.",
+      "core": true,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Tess · 연결 대사",
+      "en": "Trust me, I'm a nurse. Drink lots of water and stay home today.",
+      "ko": "내 말 믿어, 나 간호사잖아. 물 많이 마시고 오늘은 집에 있어.",
+      "core": false,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "I will. But first, I'll run to Hilltop Market. We need milk.",
+      "ko": "그럴게. 근데 그 전에 힐탑 마켓에 얼른 다녀올게. 우유 사야 돼.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Tess · 연결 대사",
+      "en": "We still have half a carton. Is that cute new cashier working today?",
+      "ko": "우유 아직 반 통 남았는데. 오늘 그 귀여운 새 계산원 출근하는 날이야?",
+      "core": false,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "I have no idea what you're talking about!",
+      "ko": "무슨 소리 하는지 하나도 모르겠는데!",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Dev (💻) · 연결 대사",
+      "en": "Good morning, Yerin! Today's the big day.",
+      "ko": "좋은 아침이에요, 예린 씨! 드디어 오늘이네요.",
+      "core": false,
+      "speaker": "Dev"
+    },
+    {
+      "tag": "Dev (💻) · ⭐ Day 19 · 비즈니스 기본 + 관용구",
+      "en": "Let's get the ball rolling on this project.",
+      "ko": "이 프로젝트를 본격적으로 시작해 봅시다.",
+      "core": true,
+      "speaker": "Dev"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "Good morning, Dev. About today...",
+      "ko": "좋은 아침이에요, 데브. 오늘 말인데요…",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Yerin · ⭐ Day 15 · 상황별 회화",
+      "en": "I'm afraid I have to cancel our meeting.",
+      "ko": "죄송하지만 미팅을 취소해야 할 것 같아요.",
+      "core": true,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Dev (💻) · 연결 대사",
+      "en": "Oh, no. What happened?",
+      "ko": "이런. 무슨 일 있어요?",
+      "core": false,
+      "speaker": "Dev"
+    },
+    {
+      "tag": "Yerin · ⭐ Day 18 · 상황별 회화 + 관용구",
+      "en": "I'm feeling under the weather today.",
+      "ko": "오늘은 컨디션이 좀 안 좋아.",
+      "core": true,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Dev (💻) · 연결 대사",
+      "en": "I can hear it in your voice. Don't worry.",
+      "ko": "목소리만 들어도 알겠네요. 걱정 마요.",
+      "core": false,
+      "speaker": "Dev"
+    },
+    {
+      "tag": "Dev (💻) · ⭐ Day 15 · 상황별 회화 + 관용구",
+      "en": "Let's hammer out the details tomorrow.",
+      "ko": "세부 사항은 내일 정리합시다.",
+      "core": true,
+      "speaker": "Dev"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "Thanks, Dev.",
+      "ko": "고마워요, 데브.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Yerin · ⭐ Day 19 · 비즈니스 기본",
+      "en": "Could you send me the meeting agenda?",
+      "ko": "회의 안건을 보내주실 수 있을까요?",
+      "core": true,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "I'll read it before tomorrow.",
+      "ko": "내일 전까지 읽어 둘게요.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Dev (💻) · 연결 대사",
+      "en": "Sure, I'll send it right now. But no more work today. Go see a doctor!",
+      "ko": "물론이죠, 지금 바로 보낼게요. 그래도 오늘은 일 그만하고요. 병원 꼭 가 봐요!",
+      "core": false,
+      "speaker": "Dev"
+    },
+    {
+      "tag": "Yerin (📞) · 연결 대사",
+      "en": "Hi, this is Yerin Han.",
+      "ko": "안녕하세요, 한예린인데요.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Yerin (📞) · ⭐ Day 18 · 상황별 회화",
+      "en": "I'd like to make an appointment to see the doctor.",
+      "ko": "진료 예약을 하고 싶어요.",
+      "core": true,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Yerin (📞) · 연결 대사",
+      "en": "Three o'clock today? Perfect. Thank you!",
+      "ko": "오늘 3시요? 좋아요. 감사합니다!",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "Excuse me.",
+      "ko": "저기요.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Yerin · ⭐ Day 17 · 상황별 회화",
+      "en": "Where can I find the dairy aisle?",
+      "ko": "유제품 코너는 어디에 있나요?",
+      "core": true,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Noah · 연결 대사",
+      "en": "Aisle four, at the back. It's next to the eggs.",
+      "ko": "4번 통로, 맨 안쪽이요. 달걀 옆에 있어요.",
+      "core": false,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Yerin · ⭐ Day 17 · 상황별 회화 + 관용구",
+      "en": "Could you ring me up, please?",
+      "ko": "계산 좀 해주시겠어요?",
+      "core": true,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Noah · 연결 대사",
+      "en": "Sure. Just the milk today?",
+      "ko": "그럼요. 오늘은 우유만이요?",
+      "core": false,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "Yes.",
+      "ko": "네.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Yerin · ⭐ Day 17 · 기본 일상 + 관용구",
+      "en": "We're running low on milk at home.",
+      "ko": "집에 우유가 거의 다 떨어져 가요.",
+      "core": true,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Noah · 연결 대사",
+      "en": "You bought milk yesterday too, right?",
+      "ko": "어제도 우유 사 가셨죠, 그렇죠?",
+      "core": false,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "We, um... drink a lot of milk.",
+      "ko": "저희가, 음… 우유를 많이 마셔서요.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Yerin · ⭐ Day 17 · 상황별 회화 + 구동사",
+      "en": "Do you have a loyalty card I can sign up for?",
+      "ko": "제가 가입할 수 있는 멤버십 카드가 있나요?",
+      "core": true,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Noah · 연결 대사",
+      "en": "We do! Ten stamps, and you get a free coffee. Here's your first stamp. And you're my first sign-up ever, so here's an extra one!",
+      "ko": "있어요! 도장 열 개 모으면 커피 한 잔이 공짜예요. 여기 첫 번째 도장이요. 그리고 손님이 제 생애 첫 가입 고객이라서, 하나 더 찍어 드릴게요!",
+      "core": false,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Noah · 연결 대사",
+      "en": "Oh, no. That sounds like a bad cold.",
+      "ko": "저런, 감기가 심하신가 봐요.",
+      "core": false,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Noah · ⭐ Day 18 · 관계·소통",
+      "en": "Let me know if there's anything I can do to help.",
+      "ko": "내가 도울 일 있으면 언제든 말해.",
+      "core": true,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Noah · 연결 대사",
+      "en": "Our chicken soup in aisle two is really good!",
+      "ko": "2번 통로 치킨 수프가 진짜 맛있거든요!",
+      "core": false,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "I'll remember that.",
+      "ko": "기억해 둘게요.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Noah · 연결 대사",
+      "en": "Actually, can I ask you something? I just moved here from Chicago, and I'm going to a dinner party on Clay Street tonight.",
+      "ko": "저, 하나 여쭤봐도 될까요? 제가 시카고에서 막 이사 왔는데, 오늘 밤 클레이 스트리트에서 하는 저녁 파티에 가거든요.",
+      "core": false,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Noah · ⭐ Day 14 · 상황별 회화 + 관용구",
+      "en": "Could you point me in the right direction?",
+      "ko": "어느 쪽으로 가야 하는지 알려주실 수 있나요?",
+      "core": true,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "Clay Street? I live on Clay Street! Go up this hill and turn left at the flower shop.",
+      "ko": "클레이 스트리트요? 저 거기 살아요! 이 언덕을 쭉 올라가다가 꽃집에서 왼쪽으로 꺾으시면 돼요.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Noah · ⭐ Day 14 · 상황별 회화",
+      "en": "Is it within walking distance?",
+      "ko": "거기까지 걸어갈 만한 거리인가요?",
+      "core": true,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "Sure. But this is San Francisco. Every street is a hill!",
+      "ko": "그럼요. 근데 여긴 샌프란시스코잖아요. 길마다 다 언덕이에요!",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Noah · ⭐ Day 14 · 상황별 회화",
+      "en": "How long does it take to get there?",
+      "ko": "거기까지 가는 데 얼마나 걸려요?",
+      "core": true,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "About ten minutes. Fifteen if you stop to catch your breath!",
+      "ko": "10분쯤이요. 중간에 숨 돌리면 15분이요!",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "We've been stuck here for twenty minutes. My appointment is at three!",
+      "ko": "여기서 20분째 꼼짝도 못 하고 있어. 예약 3시란 말이야!",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Tess · 연결 대사",
+      "en": "Relax. The clinic is just around the corner.",
+      "ko": "진정해. 병원은 바로 저 모퉁이만 돌면 있어.",
+      "core": false,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Yerin · ⭐ Day 14 · 기본 일상 + 구동사",
+      "en": "Could you drop me off at the corner?",
+      "ko": "모퉁이에서 내려주시겠어요?",
+      "core": true,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "I'll walk from there.",
+      "ko": "거기서부터 걸어갈게.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Tess · 연결 대사",
+      "en": "Okay. Text me when you're done, and I'll pick you up.",
+      "ko": "알았어. 끝나면 문자해. 데리러 갈게.",
+      "core": false,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Dev (💬) · 연결 대사",
+      "en": "Hi, Yerin.",
+      "ko": "예린 씨.",
+      "core": false,
+      "speaker": "Dev"
+    },
+    {
+      "tag": "Dev (💬) · ⭐ Day 15 · 비즈니스 기본 + 구동사",
+      "en": "I'm just dropping you a line to check in.",
+      "ko": "안부 차 짧게 연락드립니다.",
+      "core": true,
+      "speaker": "Dev"
+    },
+    {
+      "tag": "Dev (💬) · 연결 대사",
+      "en": "How are you feeling? Do you have a minute to talk?",
+      "ko": "몸은 좀 어때요? 잠깐 통화 괜찮아요?",
+      "core": false,
+      "speaker": "Dev"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "Hi, Dev. I just saw the doctor. It's only a cold. What's up?",
+      "ko": "안녕하세요, 데브. 방금 병원 다녀왔어요. 그냥 감기래요. 무슨 일이에요?",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Dev (💻) · 연결 대사",
+      "en": "Well... I sent your drafts to the client. They said the app looks \"boring.\"",
+      "ko": "음… 예린 씨 시안을 클라이언트한테 보냈는데요. 앱이 '지루해' 보인대요.",
+      "core": false,
+      "speaker": "Dev"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "Boring?! I worked on those drafts all week!",
+      "ko": "지루하다고요?! 그 시안 일주일 내내 작업한 건데요!",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Dev (💻) · ⭐ Day 16 · 관계·소통",
+      "en": "Don't take it personally.",
+      "ko": "너무 개인적으로 받아들이지 마.",
+      "core": true,
+      "speaker": "Dev"
+    },
+    {
+      "tag": "Dev (💻) · 연결 대사",
+      "en": "They said the same thing to the last three design teams. Now they want more color and more fun.",
+      "ko": "앞서 디자인팀 세 곳한테도 똑같은 말을 했대요. 이제는 색감도 더 넣고 더 재밌게 해 달래요.",
+      "core": false,
+      "speaker": "Dev"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "More fun... That means a lot of new work.",
+      "ko": "더 재밌게라… 일이 엄청 늘어나겠네요.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Dev (💻) · 연결 대사",
+      "en": "Exactly.",
+      "ko": "맞아요.",
+      "core": false,
+      "speaker": "Dev"
+    },
+    {
+      "tag": "Dev (💻) · ⭐ Day 19 · 비즈니스 기본 + 구동사",
+      "en": "We need to push back the deadline by a week.",
+      "ko": "마감을 일주일 미뤄야 할 것 같아요.",
+      "core": true,
+      "speaker": "Dev"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "I see.",
+      "ko": "그렇군요.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Yerin · ⭐ Day 15 · 비즈니스 기본 + 관용구",
+      "en": "Could you keep me in the loop on this?",
+      "ko": "이 건 진행 상황을 계속 공유해 주실 수 있나요?",
+      "core": true,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Dev (💻) · 연결 대사",
+      "en": "Of course. I'm talking to their manager at five.",
+      "ko": "물론이죠. 5시에 그쪽 매니저랑 통화하기로 했어요.",
+      "core": false,
+      "speaker": "Dev"
+    },
+    {
+      "tag": "Dev (💻) · ⭐ Day 15 · 비즈니스 기본 + 구동사",
+      "en": "I'll get back to you by end of day.",
+      "ko": "오늘 안으로 답변 드리겠습니다.",
+      "core": true,
+      "speaker": "Dev"
+    },
+    {
+      "tag": "Tess · 연결 대사",
+      "en": "Hey, what's wrong?",
+      "ko": "야, 무슨 일이야?",
+      "core": false,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "The client thinks my designs are boring, I'm sick, and I acted like a fool in front of the cute cashier.",
+      "ko": "클라이언트는 내 디자인이 지루하대, 나는 아프고, 귀여운 계산원 앞에서는 바보같이 굴었어.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Tess · 연결 대사",
+      "en": "Oh, sweetie.",
+      "ko": "아이고, 우리 예린이.",
+      "core": false,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Tess · ⭐ Day 16 · 관계·소통 + 구동사",
+      "en": "Cheer up, things will get better.",
+      "ko": "기운 내, 다 잘될 거야.",
+      "core": true,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "Do you really think so?",
+      "ko": "정말 그럴까?",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Tess · 연결 대사",
+      "en": "I know so. And remember,",
+      "ko": "그럼, 당연하지. 그리고 기억해.",
+      "core": false,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Tess · ⭐ Day 16 · 관계·소통 + 관용구",
+      "en": "I'm here for you whenever you need me.",
+      "ko": "필요할 땐 언제든 내가 곁에 있을게.",
+      "core": true,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Tess · 연결 대사",
+      "en": "It's six thirty! The pasta isn't ready, and the living room is a mess.",
+      "ko": "벌써 6시 반이야! 파스타도 아직이고, 거실은 엉망이고.",
+      "core": false,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Tess · ⭐ Day 14 · 기본 일상 + 관용구",
+      "en": "I'm running out of time.",
+      "ko": "시간이 모자라요.",
+      "core": true,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "Don't worry. The medicine is working, and I feel much better. I'll set the table.",
+      "ko": "걱정 마. 약 기운이 도는지 훨씬 나아졌어. 상은 내가 차릴게.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Tess · 연결 대사",
+      "en": "That must be my cousin. He's always early. Can you get the door?",
+      "ko": "우리 사촌인가 봐. 걘 늘 일찍 오거든. 문 좀 열어 줄래?",
+      "core": false,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Yerin & Noah · 연결 대사",
+      "en": "You?!",
+      "ko": "당신이?!",
+      "core": false,
+      "speaker": "Yerin & Noah"
+    },
+    {
+      "tag": "Tess · 연결 대사",
+      "en": "Wait... you two know each other?",
+      "ko": "잠깐… 너희 둘이 아는 사이야?",
+      "core": false,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Noah · 연결 대사",
+      "en": "She's my first loyalty card customer!",
+      "ko": "내 첫 번째 멤버십 카드 손님이야!",
+      "core": false,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Tess · 연결 대사",
+      "en": "Oh my gosh. Noah, you're the cute new cashier?",
+      "ko": "세상에. 노아, 네가 그 귀여운 새 계산원이야?",
+      "core": false,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "Tess!",
+      "ko": "테스!",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Noah · 연결 대사",
+      "en": "Cute? Well, I brought chicken soup. Aisle two, remember?",
+      "ko": "귀엽다고요? 음, 치킨 수프 가져왔어요. 2번 통로, 기억나죠?",
+      "core": false,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Noah · 연결 대사",
+      "en": "This pasta is amazing, Tess. My kitchen is still full of moving boxes.",
+      "ko": "테스, 이 파스타 진짜 맛있다. 우리 집 부엌은 아직 이삿짐 상자투성이야.",
+      "core": false,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Noah · ⭐ Day 17 · 기본 일상 + 관용구",
+      "en": "I need to stock up on groceries this weekend.",
+      "ko": "이번 주말에 식료품을 잔뜩 사둬야 해요.",
+      "core": true,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "I know a great little market. The new cashier there is really nice.",
+      "ko": "제가 괜찮은 동네 마트 하나 알아요. 거기 새로 온 계산원이 정말 친절하거든요.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Noah · 연결 대사",
+      "en": "I heard he's terrible with directions.",
+      "ko": "그 사람 엄청난 길치라던데요.",
+      "core": false,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Dev (💬) · 연결 대사",
+      "en": "Good news! The client is happy with our new plan, and the new deadline is next Friday. Now get some rest!",
+      "ko": "좋은 소식이에요! 클라이언트가 우리 새 계획에 만족한대요. 새 마감은 다음 주 금요일이에요. 이제 좀 쉬어요!",
+      "core": false,
+      "speaker": "Dev"
+    },
+    {
+      "tag": "Tess · 연결 대사",
+      "en": "Great news! Now eat your soup.",
+      "ko": "잘됐다! 이제 수프나 먹어.",
+      "core": false,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Tess · 연결 대사",
+      "en": "Sorry, guys.",
+      "ko": "미안, 얘들아.",
+      "core": false,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Tess · ⭐ Day 16 · 기본 일상 + 구동사",
+      "en": "I always doze off on the couch after dinner.",
+      "ko": "저녁 먹고 나면 항상 소파에서 꾸벅꾸벅 졸아.",
+      "core": true,
+      "speaker": "Tess"
+    },
+    {
+      "tag": "Noah · 연결 대사",
+      "en": "Wow. That was fast.",
+      "ko": "와. 진짜 빠르네요.",
+      "core": false,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "She worked all night. It's getting late, Noah.",
+      "ko": "밤새 일했거든요. 시간이 늦었네요, 노아.",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Yerin · ⭐ Day 16 · 기본 일상 + 구동사",
+      "en": "I need to wind down before bed.",
+      "ko": "자기 전에 긴장을 좀 풀어야 해.",
+      "core": true,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Noah · 연결 대사",
+      "en": "Of course. Thanks for a great night, Yerin.",
+      "ko": "물론이죠. 오늘 정말 즐거웠어요, 예린 씨.",
+      "core": false,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Noah · ⭐ Day 18 · 관계·소통 + 구동사",
+      "en": "Take care of yourself and get well soon.",
+      "ko": "몸조리 잘하고 얼른 나아.",
+      "core": true,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Yerin · 연결 대사",
+      "en": "I will. And thanks for the chicken soup. See you at the store?",
+      "ko": "그럴게요. 치킨 수프도 고마워요. 마트에서 봐요?",
+      "core": false,
+      "speaker": "Yerin"
+    },
+    {
+      "tag": "Noah · 연결 대사",
+      "en": "Definitely. You only need eight more stamps!",
+      "ko": "당연하죠. 도장 여덟 개만 더 모으면 돼요!",
+      "core": false,
+      "speaker": "Noah"
+    },
+    {
+      "tag": "Tess · 연결 대사",
+      "en": "...Told you things would get better.",
+      "ko": "…거봐, 다 잘될 거라고 했지.",
+      "core": false,
+      "speaker": "Tess"
+    }
+  ]
+}
